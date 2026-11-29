@@ -74,7 +74,6 @@ func _physics_process(delta: float) -> void:
 	#чек рейкаста
 	raycast_target = camera_raycast.get_collider() as Node3D
 	if (raycast_target != null):
-		print("Игрок смотрит на ", raycast_target.name)
 		if raycast_target.has_method(&"interact"):
 			if Input.is_action_just_pressed("action"):
 				raycast_target.call(&"interact")
@@ -82,5 +81,4 @@ func _physics_process(delta: float) -> void:
 		else:
 			interact_with.visible = false
 	else:
-		print("Игрок смотрит ни на что")
 		interact_with.visible = false

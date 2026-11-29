@@ -9,37 +9,9 @@ var facts_done: Dictionary[StringName, bool] = {}
 @onready var timer: Timer = $EventsCheckTimer
 @onready var debug_label: Label = %DebugLabel
 
-class StoryEvent:
-	var id: StringName
-	var objective: String
-	var on_complete: Callable
+const StoryEventResource = preload("uid://bjaplg2o1hjbn")
+@export var events: Array[StoryEventResource] = []
 
-	func _init(
-		step_id: StringName,
-		step_objective: String,
-		completion_action: Callable = Callable(),
-	) -> void:
-		id = step_id
-		objective = step_objective
-		on_complete = completion_action
-
-var events: Array[StoryEvent] = [
-	#пока просто примеры как заполнять
-	#StoryEvent.new(
-	#	&"door_intro", # id ивента в текстовом виде, начинается с &
-	#	"Поговорить с NPC за дверью", # текст для отображения игроку
-	#	has_fact.bind(&"door_intro"), # привязываем вызов функции с аргументом
-	#	some_function.bind(argument), # привязываем вызов функции с аргументом
-	#),
-	StoryEvent.new(
-		&"test",
-		"Потрогай сферу круглую прикольную",
-	),
-	StoryEvent.new(
-		&"test2",
-		"Найти лопату",
-	),
-]
 
 
 func report_fact(id: StringName) -> void:
@@ -63,8 +35,9 @@ func check_current_step() -> void:
 		if !has_fact(_event.id):
 			break
 
-		if _event.on_complete.is_valid():
-			_event.on_complete.call()
+		match _event.completion_action:
+				_event.CompletionAction.TURN_ON_LIGHTS:
+					print("lights function does not exist yet")
 
 		event_current += 1
 
@@ -73,7 +46,11 @@ func check_current_step() -> void:
 	if event_current != _previous_index:
 		objective_changed.emit()
 	
-	debug_label.text = "event_current: "+str(event_current)+"\nobjective: "+events[event_current].objective
+	debug_label.text = "event_current: "+str(event_current)
+	if event_current < events.size():
+		debug_label.text += "\nobjective: "+events[event_current].objective
+	else:
+		debug_label.text += "\nobjective: no objectives left"
 
 func _ready() -> void:
 	Global.event_system = self

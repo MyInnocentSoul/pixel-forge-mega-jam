@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dnslfmr28dyd4" path="res://main_game.gd" id="1_1oj5k"]
 [ext_resource type="Script" uid="uid://dmdbscs5qqlyy" path="res://systems_scripts/event_system.gd" id="2_yx7mw"]
+[ext_resource type="Script" uid="uid://bjaplg2o1hjbn" path="res://systems_scripts/story_event.gd" id="3_story_event"]
+
+[sub_resource type="Resource" id="Resource_event_test"]
+script = ExtResource("3_story_event")
+id = &"test"
+objective = "Потрогай сферу круглую прикольную"
 
 [node name="MainGame" type="Node" unique_id=1706614314]
 script = ExtResource("1_1oj5k")
@@ -20,5 +26,6 @@ offset_bottom = 23.0
 [node name="EventSystem" type="Node" parent="." unique_id=314673399]
 unique_name_in_owner = true
 script = ExtResource("2_yx7mw")
+events = Array[ExtResource("3_story_event")]([SubResource("Resource_event_test")])
 
 [node name="EventsCheckTimer" type="Timer" parent="EventSystem" unique_id=1532534134]
