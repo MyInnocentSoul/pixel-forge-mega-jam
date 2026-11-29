@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d2f6kkmocwb07"]
 
 [ext_resource type="Script" uid="uid://dnslfmr28dyd4" path="res://main_game.gd" id="1_1oj5k"]
+[ext_resource type="Script" uid="uid://dmdbscs5qqlyy" path="res://systems_scripts/event_system.gd" id="2_yx7mw"]
 
 [node name="MainGame" type="Node" unique_id=1706614314]
 script = ExtResource("1_1oj5k")
@@ -10,3 +11,14 @@ process_mode = 1
 
 [node name="MenuGUIs" type="CanvasLayer" parent="." unique_id=119995911]
 process_mode = 3
+
+[node name="DebugLabel" type="Label" parent="MenuGUIs" unique_id=1325689887]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="EventSystem" type="Node" parent="." unique_id=314673399]
+unique_name_in_owner = true
+script = ExtResource("2_yx7mw")
+
+[node name="EventsCheckTimer" type="Timer" parent="EventSystem" unique_id=1532534134]

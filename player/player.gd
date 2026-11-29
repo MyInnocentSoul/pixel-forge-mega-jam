@@ -20,9 +20,9 @@ func _input(event: InputEvent) -> void:
 	#перемещение камеры мышкой
 	if event is InputEventMouseMotion:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			var mouse_sens = Global.mouse_sens * -0.005
-			rotate_y(event.relative.x * mouse_sens)
-			head.rotate_x(event.relative.y * mouse_sens)
+			var _mouse_sens = Global.mouse_sens * -0.005
+			rotate_y(event.relative.x * _mouse_sens)
+			head.rotate_x(event.relative.y * _mouse_sens)
 			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-80),deg_to_rad(80))
 	#сделать кнопку паузы, чтобы поймать/вернуть курсор
 	if event.is_action_pressed("Pause"):
@@ -42,13 +42,13 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 
 	#чек направления
-	var input_dir := Input.get_vector("left", "right", "up", "down")
-	var check_direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if (check_direction.length() > 0.0):
-		direction = check_direction
+	var _input_dir := Input.get_vector("left", "right", "up", "down")
+	var _check_direction = (transform.basis * Vector3(_input_dir.x, 0, _input_dir.y)).normalized()
+	if (_check_direction.length() > 0.0):
+		direction = _check_direction
 
 	#чек скорости
-	if (input_dir.length() > 0):
+	if (_input_dir.length() > 0):
 		speed_current = lerp(speed_current,SPEED,move_lerp*delta)
 	else:
 		speed_current = lerp(speed_current,0.0,move_lerp*delta*2)

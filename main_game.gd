@@ -21,12 +21,12 @@ func load_level() -> void:
 		loaded_level = null
 		await get_tree().process_frame
 
-	var level_scene : PackedScene = ResourceLoader.load(LEVEL_UID) as PackedScene
-	if level_scene == null:
+	var _level_scene : PackedScene = ResourceLoader.load(LEVEL_UID) as PackedScene
+	if _level_scene == null:
 		push_error("Could not find level scene: " + LEVEL_UID)
 		return
 	
-	loaded_level = level_scene.instantiate()
+	loaded_level = _level_scene.instantiate()
 	if loaded_level == null:
 		push_error("Level loading error idk why, script main_game.gd")
 		return
