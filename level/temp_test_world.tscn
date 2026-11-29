@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://vt1lc0vcdgys"]
+
+[ext_resource type="Material" uid="uid://c1byq0h7odv4k" path="res://placeholders/mat_prototype_gray.tres" id="1_5p6ai"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_o4ny4"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ntkwc"]
+
+[node name="TempTestWorld" type="Node3D" unique_id=852490640]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=951724466]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1019522328]
+shape = SubResource("WorldBoundaryShape3D_o4ny4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=3532640]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
+mesh = SubResource("PlaneMesh_ntkwc")
+surface_material_override/0 = ExtResource("1_5p6ai")
