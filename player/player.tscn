@@ -9,8 +9,10 @@
 
 [node name="Player" type="CharacterBody3D" unique_id=1692323373]
 script = ExtResource("1_oul6g")
+AIM_X = 0.65
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=978899113]
+[node name="PlayerBob" type="MeshInstance3D" parent="." unique_id=978899113]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_o4ny4")
 
@@ -31,19 +33,16 @@ target_position = Vector3(0, 0, -2.5)
 
 [node name="PlayerGUI" type="CanvasLayer" parent="." unique_id=705603121]
 
-[node name="InteractWith" type="TextureRect" parent="PlayerGUI" unique_id=1473967068]
+[node name="AimCross" type="TextureRect" parent="PlayerGUI" unique_id=1473967068]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 32)
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -16.0
 offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
 grow_horizontal = 2
-grow_vertical = 2
 texture = ExtResource("2_rkbax")
 expand_mode = 1
 stretch_mode = 5

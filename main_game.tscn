@@ -1,18 +1,78 @@
 [gd_scene format=3 uid="uid://d2f6kkmocwb07"]
 
 [ext_resource type="Script" uid="uid://dnslfmr28dyd4" path="res://main_game.gd" id="1_1oj5k"]
+[ext_resource type="Texture2D" uid="uid://c26gopoxsho7t" path="res://placeholders/placeholder_face.png" id="2_6bm6p"]
+[ext_resource type="Shader" uid="uid://ddflvrh0vtwa1" path="res://postprocessing_camera.gdshader" id="2_dugkq"]
 [ext_resource type="Script" uid="uid://dmdbscs5qqlyy" path="res://systems_scripts/event_system.gd" id="2_yx7mw"]
 [ext_resource type="Script" uid="uid://bjaplg2o1hjbn" path="res://systems_scripts/story_event.gd" id="3_story_event"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o4ny4"]
+shader = ExtResource("2_dugkq")
+shader_parameter/virtual_height = 207.0
+shader_parameter/dither_strength = 0.226000010735
+shader_parameter/color_levels = 20
 
 [sub_resource type="Resource" id="Resource_event_test"]
 script = ExtResource("3_story_event")
 id = &"test"
-objective = "Потрогай сферу круглую прикольную"
+objective = "Touch the ball"
 
 [node name="MainGame" type="Node" unique_id=1706614314]
 script = ExtResource("1_1oj5k")
 
+[node name="Postprocessing3D" type="ColorRect" parent="." unique_id=882127499]
+visible = false
+z_index = -1
+material = SubResource("ShaderMaterial_o4ny4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UI" type="Control" parent="." unique_id=213486336]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Split" type="HBoxContainer" parent="UI" unique_id=1373273319]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Face" type="TextureRect" parent="UI/Split" unique_id=895767211]
+layout_mode = 2
+texture = ExtResource("2_6bm6p")
+expand_mode = 3
+
+[node name="RightPart" type="MarginContainer" parent="UI/Split" unique_id=232028529]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Split/RightPart" unique_id=2102177747]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="DialoguePanel" type="PanelContainer" parent="UI/Split/RightPart/VBoxContainer" unique_id=697198452]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="UI/Split/RightPart/VBoxContainer" unique_id=1306610345]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GaugePanel" type="PanelContainer" parent="UI/Split/RightPart/VBoxContainer" unique_id=1100966603]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+
 [node name="LevelLoader" type="Node" parent="." unique_id=210012122]
+unique_name_in_owner = true
 process_mode = 1
 
 [node name="MenuGUIs" type="CanvasLayer" parent="." unique_id=119995911]

@@ -3,18 +3,24 @@ extends CharacterBody3D
 @onready var head: Node3D = %Head
 @onready var camera: Camera3D = %Camera3D
 @onready var camera_raycast: RayCast3D = %CameraRaycast
-@onready var interact_with: TextureRect = $PlayerGUI/InteractWith
+@onready var interact_with: TextureRect = %AimCross
+@onready var player_bob: MeshInstance3D = %PlayerBob
 
 @export var SPEED : float = 5.0
 @export var JUMP_VELOCITY : float = 4.5
 @export var CAN_JUMP : bool = false
+@export var AIM_X := 0.70
 const move_lerp : float = 10
+
 
 var speed_current : float = 0.0
 var direction : Vector3 = Vector3.ZERO
 var raycast_target : Node3D = null
 
 func _ready() -> void:
+	player_bob.visible = false
+	get_viewport().size_changed.connect(_update_camera_framing)
+	_update_camera_framing()
 	#захватить мышь в начале
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -82,3 +88,14 @@ func _physics_process(delta: float) -> void:
 			interact_with.visible = false
 	else:
 		interact_with.visible = false
+
+
+#перенастроить положение камеры, чтобы сместить её центр
+func _update_camera_framing() -> void:
+	var _viewport_size := get_viewport().get_visible_rect().size
+	var _near_height := 2.0 * camera.near * tan(deg_to_rad(camera.fov) / 2.0)
+	var _near_width := _near_height * _viewport_size.aspect()
+	var _offset := Vector2((0.5 - AIM_X) * _near_width, 0.0)
+	camera.set_frustum(_near_height, _offset, camera.near, camera.far)
+	interact_with.anchor_left = AIM_X
+	interact_with.anchor_right = AIM_X
