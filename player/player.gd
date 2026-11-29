@@ -2,11 +2,12 @@ extends CharacterBody3D
 
 @onready var head: Node3D = %Head
 @onready var camera: Camera3D = %Camera3D
+@onready var camera_raycast: RayCast3D = %CameraRaycast
+@onready var interact_with: TextureRect = $PlayerGUI/InteractWith
 
 @export var SPEED : float = 5.0
 @export var JUMP_VELOCITY : float = 4.5
 @export var CAN_JUMP : bool = false
-@onready var camera_raycast: RayCast3D = %CameraRaycast
 const move_lerp : float = 10
 
 var speed_current : float = 0.0
@@ -33,12 +34,9 @@ func _input(event: InputEvent) -> void:
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-func _unhandled_input(event: InputEvent) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		return
-	if event.is_action_pressed("action"):
-		if (raycast_target != null) and raycast_target.has_method(&"interact"):
-			raycast_target.call(&"interact")
+#func _unhandled_input(event: InputEvent) -> void:
+#	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+#		return
 		
 
 func _physics_process(delta: float) -> void:
@@ -75,7 +73,14 @@ func _physics_process(delta: float) -> void:
 
 	#чек рейкаста
 	raycast_target = camera_raycast.get_collider() as Node3D
-	if raycast_target != null:
+	if (raycast_target != null):
 		print("Игрок смотрит на ", raycast_target.name)
+		if raycast_target.has_method(&"interact"):
+			if Input.is_action_just_pressed("action"):
+				raycast_target.call(&"interact")
+			interact_with.visible = true
+		else:
+			interact_with.visible = false
 	else:
 		print("Игрок смотрит ни на что")
+		interact_with.visible = false

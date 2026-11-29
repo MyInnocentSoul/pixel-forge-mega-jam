@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dt4g6swjgvh47"]
 
 [ext_resource type="Script" uid="uid://ch5ovy2r3605" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="Texture2D" uid="uid://dncp3sgfxnbs1" path="res://icon.svg" id="2_rkbax"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_o4ny4"]
 
@@ -27,3 +28,22 @@ unique_name_in_owner = true
 [node name="CameraRaycast" type="RayCast3D" parent="Head/Camera3D" unique_id=1549338958]
 unique_name_in_owner = true
 target_position = Vector3(0, 0, -2.5)
+
+[node name="PlayerGUI" type="CanvasLayer" parent="." unique_id=705603121]
+
+[node name="InteractWith" type="TextureRect" parent="PlayerGUI" unique_id=1473967068]
+custom_minimum_size = Vector2(32, 32)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_rkbax")
+expand_mode = 1
+stretch_mode = 5
