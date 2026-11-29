@@ -4,7 +4,7 @@ signal objective_changed
 
 var checking : bool = false
 var event_current : int = 0
-var things_done: Dictionary[StringName, bool] = {}
+var facts_done: Dictionary[StringName, bool] = {}
 
 @onready var timer: Timer = $EventsCheckTimer
 @onready var debug_label: Label = %DebugLabel
@@ -12,18 +12,15 @@ var things_done: Dictionary[StringName, bool] = {}
 class StoryEvent:
 	var id: StringName
 	var objective: String
-	var condition: Callable
 	var on_complete: Callable
 
 	func _init(
 		step_id: StringName,
 		step_objective: String,
-		completion_condition: Callable,
 		completion_action: Callable = Callable(),
 	) -> void:
 		id = step_id
 		objective = step_objective
-		condition = completion_condition
 		on_complete = completion_action
 
 var events: Array[StoryEvent] = [
@@ -35,25 +32,23 @@ var events: Array[StoryEvent] = [
 	#	some_function.bind(argument), # привязываем вызов функции с аргументом
 	#),
 	StoryEvent.new(
-		&"door_intro",
-		"Поговорить с NPC за дверью",
-		has_fact.bind(&"door_intro"),
+		&"test",
+		"Потрогай сферу круглую прикольную",
 	),
 	StoryEvent.new(
-		&"find_shovel",
+		&"test2",
 		"Найти лопату",
-		has_fact.bind(&"shovel_picked_up"),
 	),
 ]
 
 
-func report_thing(id: StringName) -> void:
-	things_done[id] = true
+func report_fact(id: StringName) -> void:
+	facts_done[id] = true
 	check_current_step()
 
 
 func has_fact(id: StringName) -> bool:
-	return things_done.has(id)
+	return facts_done.has(id)
 
 
 func check_current_step() -> void:
@@ -61,25 +56,26 @@ func check_current_step() -> void:
 		return
 
 	checking = true
-	var previous_index := event_current
+	var _previous_index := event_current
 
 	while event_current < events.size():
-		var step := events[event_current]
-		if not step.condition.call():
+		var _event := events[event_current]
+		if !has_fact(_event.id):
 			break
 
-		if step.on_complete.is_valid():
-			step.on_complete.call()
+		if _event.on_complete.is_valid():
+			_event.on_complete.call()
 
 		event_current += 1
 
 	checking = false
 
-	if event_current != previous_index:
+	if event_current != _previous_index:
 		objective_changed.emit()
 	
 	debug_label.text = "event_current: "+str(event_current)+"\nobjective: "+events[event_current].objective
 
 func _ready() -> void:
+	Global.event_system = self
 	timer.timeout.connect(check_current_step)
 	timer.start(1.0)

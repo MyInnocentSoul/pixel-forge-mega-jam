@@ -6,10 +6,12 @@ extends CharacterBody3D
 @export var SPEED : float = 5.0
 @export var JUMP_VELOCITY : float = 4.5
 @export var CAN_JUMP : bool = false
+@onready var camera_raycast: RayCast3D = %CameraRaycast
 const move_lerp : float = 10
 
 var speed_current : float = 0.0
-var direction : Vector3 = Vector3.ZERO 
+var direction : Vector3 = Vector3.ZERO
+var raycast_target : Node3D = null
 
 func _ready() -> void:
 	#захватить мышь в начале
@@ -31,6 +33,13 @@ func _input(event: InputEvent) -> void:
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
+	if event.is_action_pressed("action"):
+		if (raycast_target != null) and raycast_target.has_method(&"interact"):
+			raycast_target.call(&"interact")
+		
 
 func _physics_process(delta: float) -> void:
 	#гравитация
@@ -43,6 +52,8 @@ func _physics_process(delta: float) -> void:
 
 	#чек направления
 	var _input_dir := Input.get_vector("left", "right", "up", "down")
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		_input_dir = Vector2.ZERO
 	var _check_direction = (transform.basis * Vector3(_input_dir.x, 0, _input_dir.y)).normalized()
 	if (_check_direction.length() > 0.0):
 		direction = _check_direction
@@ -61,3 +72,10 @@ func _physics_process(delta: float) -> void:
 
 	#реальное движение
 	move_and_slide()
+
+	#чек рейкаста
+	raycast_target = camera_raycast.get_collider() as Node3D
+	if raycast_target != null:
+		print("Игрок смотрит на ", raycast_target.name)
+	else:
+		print("Игрок смотрит ни на что")
