@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://ybbbndupcbm7"]
+
+[ext_resource type="FontFile" uid="uid://chakf4e22oqyt" path="res://BoldPixelsrufix.ttf" id="1_jcyhk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l5ukw"]
+bg_color = Color(0, 0, 0, 0.78431374)
+
+[resource]
+default_font = ExtResource("1_jcyhk")
+default_font_size = 42
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_l5ukw")

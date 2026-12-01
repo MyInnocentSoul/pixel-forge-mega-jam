@@ -16,33 +16,38 @@ const move_lerp : float = 10
 var speed_current : float = 0.0
 var direction : Vector3 = Vector3.ZERO
 var raycast_target : Node3D = null
+var can_interact : bool = false
 
 func _ready() -> void:
 	player_bob.visible = false
 	get_viewport().size_changed.connect(_update_camera_framing)
 	_update_camera_framing()
-	#захватить мышь в начале
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 
 #input до интерфейса, unhandled_input после интерфейса
 func _input(event: InputEvent) -> void:
 	#перемещение камеры мышкой
 	if event is InputEventMouseMotion:
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if Global.gamemode == Global.GAMEMODE.WALK:
 			var _mouse_sens = Global.mouse_sens * -0.005
 			rotate_y(event.relative.x * _mouse_sens)
 			head.rotate_x(event.relative.y * _mouse_sens)
 			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-80),deg_to_rad(80))
 	#сделать кнопку паузы, чтобы поймать/вернуть курсор
 	if event.is_action_pressed("Pause"):
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if Global.gamemode == Global.GAMEMODE.WALK:
+			Global.gamemode = Global.GAMEMODE.PAUSE
+		elif Global.gamemode == Global.GAMEMODE.PAUSE:
+			Global.gamemode = Global.GAMEMODE.WALK
 
-#func _unhandled_input(event: InputEvent) -> void:
-#	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-#		return
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("action"):
+		if Global.gamemode == Global.GAMEMODE.WALK:
+			if can_interact:
+				raycast_target.call(&"interact")
+		else:
+			Global.dialogue_system.dialogue_click()
+
 		
 
 func _physics_process(delta: float) -> void:
@@ -56,7 +61,7 @@ func _physics_process(delta: float) -> void:
 
 	#чек направления
 	var _input_dir := Input.get_vector("left", "right", "up", "down")
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if Global.gamemode != Global.GAMEMODE.WALK:
 		_input_dir = Vector2.ZERO
 	var _check_direction = (transform.basis * Vector3(_input_dir.x, 0, _input_dir.y)).normalized()
 	if (_check_direction.length() > 0.0):
@@ -79,15 +84,12 @@ func _physics_process(delta: float) -> void:
 
 	#чек рейкаста
 	raycast_target = camera_raycast.get_collider() as Node3D
+	can_interact = false
 	if (raycast_target != null):
 		if raycast_target.has_method(&"interact"):
-			if Input.is_action_just_pressed("action"):
-				raycast_target.call(&"interact")
-			interact_with.visible = true
-		else:
-			interact_with.visible = false
-	else:
-		interact_with.visible = false
+			can_interact = true
+	interact_with.visible = can_interact
+
 
 
 #перенастроить положение камеры, чтобы сместить её центр

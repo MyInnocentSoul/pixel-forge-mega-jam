@@ -8,6 +8,7 @@
 
 [node name="TestEventSphere" type="StaticBody3D" unique_id=1372538827]
 script = ExtResource("1_ivao8")
+fact_id = &"test_touch_ball"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1931461452]
 mesh = SubResource("SphereMesh_vhi6s")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Material" uid="uid://c1byq0h7odv4k" path="res://placeholders/mat_prototype_gray.tres" id="1_5p6ai"]
 [ext_resource type="PackedScene" uid="uid://buvhgefs4byc4" path="res://event_objects/test_event_sphere/test_event_sphere.tscn" id="2_2r6d7"]
+[ext_resource type="PackedScene" uid="uid://fpqjf6cqdcq3" path="res://event_objects/test_event_npc/test_event_npc.tscn" id="3_8ki6j"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_o4ny4"]
 
@@ -34,3 +35,6 @@ mesh = SubResource("BoxMesh_o4ny4")
 
 [node name="TestEventSphere" parent="." unique_id=1372538827 instance=ExtResource("2_2r6d7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.5, -4.5)
+
+[node name="TestEventSphere2" parent="." unique_id=691175045 instance=ExtResource("3_8ki6j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, -2)

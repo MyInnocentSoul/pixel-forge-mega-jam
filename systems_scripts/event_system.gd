@@ -1,7 +1,5 @@
 extends Node
 
-signal objective_changed
-
 var checking : bool = false
 var event_current : int = 0
 var facts_done: Dictionary[StringName, bool] = {}
@@ -9,14 +7,14 @@ var facts_done: Dictionary[StringName, bool] = {}
 @onready var timer: Timer = $EventsCheckTimer
 @onready var debug_label: Label = %DebugLabel
 
-const StoryEventResource = preload("uid://bjaplg2o1hjbn")
-@export var events: Array[StoryEventResource] = []
+@export var events: Array[StoryEvent] = []
 
 
 
 func report_fact(id: StringName) -> void:
 	facts_done[id] = true
 	check_current_step()
+	print(["fact reported: ",id])
 
 
 func has_fact(id: StringName) -> bool:
@@ -42,9 +40,6 @@ func check_current_step() -> void:
 		event_current += 1
 
 	checking = false
-
-	if event_current != _previous_index:
-		objective_changed.emit()
 	
 	debug_label.text = "event_current: "+str(event_current)
 	if event_current < events.size():

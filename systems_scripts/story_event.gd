@@ -2,8 +2,8 @@ class_name StoryEvent
 extends Resource
 
 enum CompletionAction {
-	NONE = 0,
-	TURN_ON_LIGHTS = 1,
+	NONE,
+	TURN_ON_LIGHTS,
 }
 
 @export var id: StringName
