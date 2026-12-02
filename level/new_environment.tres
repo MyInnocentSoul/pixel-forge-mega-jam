@@ -1,0 +1,18 @@
+[gd_resource type="Environment" format=3 uid="uid://imich1t740jf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m0yq1"]
+
+[sub_resource type="Sky" id="Sky_s24x8"]
+sky_material = SubResource("ShaderMaterial_m0yq1")
+
+[resource]
+background_mode = 1
+background_color = Color(0.09803922, 0.13725491, 0.1882353, 1)
+sky = SubResource("Sky_s24x8")
+ambient_light_color = Color(0.5686275, 0.6431373, 0.78039217, 1)
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.09803922, 0.13725491, 0.1882353, 1)
+fog_density = 1.0
+fog_depth_begin = 0.0
+fog_depth_end = 50.0
