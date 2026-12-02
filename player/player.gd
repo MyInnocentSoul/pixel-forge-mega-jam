@@ -39,8 +39,7 @@ func _input(event: InputEvent) -> void:
 			Global.gamemode = Global.GAMEMODE.PAUSE
 		elif Global.gamemode == Global.GAMEMODE.PAUSE:
 			Global.gamemode = Global.GAMEMODE.WALK
-
-func _unhandled_input(event: InputEvent) -> void:
+	#клик действия
 	if event.is_action_pressed("action"):
 		if Global.gamemode == Global.GAMEMODE.WALK:
 			if can_interact:

@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://d2f6kkmocwb07"]
 
 [ext_resource type="Script" uid="uid://dnslfmr28dyd4" path="res://main_game.gd" id="1_1oj5k"]
-[ext_resource type="Texture2D" uid="uid://c26gopoxsho7t" path="res://placeholders/placeholder_face.png" id="2_6bm6p"]
 [ext_resource type="Shader" uid="uid://ddflvrh0vtwa1" path="res://postprocessing_camera.gdshader" id="2_dugkq"]
 [ext_resource type="Script" uid="uid://dmdbscs5qqlyy" path="res://systems_scripts/event_system.gd" id="2_yx7mw"]
 [ext_resource type="Script" uid="uid://bjaplg2o1hjbn" path="res://systems_scripts/story_event.gd" id="3_story_event"]
+[ext_resource type="Texture2D" uid="uid://7t500xfi5t66" path="res://placeholders/spr_phone_back.png" id="4_4srsv"]
 [ext_resource type="Theme" uid="uid://ybbbndupcbm7" path="res://dialogue_theme.tres" id="4_l5ukw"]
+[ext_resource type="Texture2D" uid="uid://dbm71k3jmrrv2" path="res://placeholders/spr_phone_face.png" id="5_02kkc"]
+[ext_resource type="Texture2D" uid="uid://crq2bk06fqhoh" path="res://placeholders/spr_phone_front.png" id="5_mf81u"]
 [ext_resource type="Script" uid="uid://cykkne4v33lhc" path="res://systems_scripts/dialogue_system.gd" id="6_2pltu"]
 [ext_resource type="Script" uid="uid://8qy0ygb8nwmu" path="res://systems_scripts/dialogue_data.gd" id="7_f52ns"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o4ny4"]
 shader = ExtResource("2_dugkq")
-shader_parameter/virtual_height = 300.0
+shader_parameter/virtual_height = 170.0
 shader_parameter/dither_strength = 0.10000000475
 shader_parameter/color_levels = 32
 
@@ -35,7 +37,7 @@ metadata/_custom_type_script = "uid://bjaplg2o1hjbn"
 [sub_resource type="Resource" id="Resource_2pltu"]
 script = ExtResource("7_f52ns")
 id = &"test_dialogue_1"
-lines = Array[String](["Who's there?", "I didn't call you", "Fuck off"])
+lines = Array[String](["Who's there? {sad,5}", "I didn't call you", "Fuck off"])
 metadata/_custom_type_script = "uid://8qy0ygb8nwmu"
 
 [sub_resource type="Resource" id="Resource_f52ns"]
@@ -63,6 +65,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("4_l5ukw")
 
 [node name="Split" type="HBoxContainer" parent="UI" unique_id=1373273319]
 layout_mode = 1
@@ -72,9 +75,34 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Face" type="TextureRect" parent="UI/Split" unique_id=895767211]
+[node name="Phone" type="MarginContainer" parent="UI/Split" unique_id=1650793885]
+texture_filter = 1
 layout_mode = 2
-texture = ExtResource("2_6bm6p")
+theme_override_constants/margin_left = 32
+
+[node name="PhoneBack" type="TextureRect" parent="UI/Split/Phone" unique_id=895767211]
+layout_mode = 2
+texture = ExtResource("4_4srsv")
+expand_mode = 3
+
+[node name="PhoneFace" type="TextureRect" parent="UI/Split/Phone/PhoneBack" unique_id=340234332]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_02kkc")
+expand_mode = 3
+
+[node name="PhoneFront" type="TextureRect" parent="UI/Split/Phone/PhoneBack" unique_id=972688909]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_mf81u")
 expand_mode = 3
 
 [node name="RightPart" type="MarginContainer" parent="UI/Split" unique_id=232028529]
@@ -91,7 +119,6 @@ size_flags_horizontal = 4
 unique_name_in_owner = true
 custom_minimum_size = Vector2(500, 100)
 layout_mode = 2
-theme = ExtResource("4_l5ukw")
 
 [node name="DialogueText" type="RichTextLabel" parent="UI/Split/RightPart/VBoxContainer/DialoguePanel" unique_id=1261266723]
 unique_name_in_owner = true
@@ -107,9 +134,22 @@ visible_characters_behavior = 1
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="GaugePanel" type="PanelContainer" parent="UI/Split/RightPart/VBoxContainer" unique_id=1100966603]
-custom_minimum_size = Vector2(100, 50)
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Split/RightPart/VBoxContainer" unique_id=1656648470]
 layout_mode = 2
+
+[node name="EmotionButton" type="Button" parent="UI/Split/RightPart/VBoxContainer/VBoxContainer" unique_id=82930346]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 40)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Sad"
+
+[node name="GaugePanel" type="ProgressBar" parent="UI/Split/RightPart/VBoxContainer/VBoxContainer" unique_id=1409334604]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 40)
+layout_mode = 2
+show_percentage = false
 
 [node name="LevelLoader" type="Node" parent="." unique_id=210012122]
 unique_name_in_owner = true
@@ -134,3 +174,6 @@ events = Array[ExtResource("3_story_event")]([SubResource("Resource_l5ukw"), Sub
 script = ExtResource("6_2pltu")
 dialogues = Array[ExtResource("7_f52ns")]([SubResource("Resource_2pltu"), SubResource("Resource_f52ns")])
 text_speed = 50.0
+
+[node name="DialogueTimer" type="Timer" parent="DialogueSystem" unique_id=1005162612]
+one_shot = true
