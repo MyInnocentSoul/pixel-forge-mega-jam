@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://ddflvrh0vtwa1" path="res://postprocessing_camera.gdshader" id="2_dugkq"]
 [ext_resource type="Script" uid="uid://dmdbscs5qqlyy" path="res://systems_scripts/event_system.gd" id="2_yx7mw"]
 [ext_resource type="Script" uid="uid://bjaplg2o1hjbn" path="res://systems_scripts/story_event.gd" id="3_story_event"]
+[ext_resource type="Shader" uid="uid://cx2wthp7sfvrn" path="res://postprocessing_phone.gdshader" id="4_02kkc"]
 [ext_resource type="Texture2D" uid="uid://7t500xfi5t66" path="res://placeholders/spr_phone_back.png" id="4_4srsv"]
 [ext_resource type="Theme" uid="uid://ybbbndupcbm7" path="res://dialogue_theme.tres" id="4_l5ukw"]
 [ext_resource type="Texture2D" uid="uid://dbm71k3jmrrv2" path="res://placeholders/spr_phone_face.png" id="5_02kkc"]
@@ -13,9 +14,15 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o4ny4"]
 shader = ExtResource("2_dugkq")
-shader_parameter/virtual_height = 170.0
+shader_parameter/virtual_height = 270.0
 shader_parameter/dither_strength = 0.10000000475
-shader_parameter/color_levels = 32
+shader_parameter/color_levels = 20
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aomqu"]
+shader = ExtResource("4_02kkc")
+shader_parameter/virtual_height = 220
+shader_parameter/color_levels = 8
+shader_parameter/dither_strength = 0.1999999955296
 
 [sub_resource type="Resource" id="Resource_l5ukw"]
 script = ExtResource("3_story_event")
@@ -76,16 +83,31 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Phone" type="MarginContainer" parent="UI/Split" unique_id=1650793885]
-texture_filter = 1
 layout_mode = 2
 theme_override_constants/margin_left = 32
 
-[node name="PhoneBack" type="TextureRect" parent="UI/Split/Phone" unique_id=895767211]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="UI/Split/Phone" unique_id=692993025]
+material = SubResource("ShaderMaterial_aomqu")
 layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="UI/Split/Phone/SubViewportContainer" unique_id=35052397]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(384, 648)
+render_target_update_mode = 4
+
+[node name="PhoneBack" type="TextureRect" parent="UI/Split/Phone/SubViewportContainer/SubViewport" unique_id=895767211]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("4_4srsv")
 expand_mode = 3
 
-[node name="PhoneFace" type="TextureRect" parent="UI/Split/Phone/PhoneBack" unique_id=340234332]
+[node name="PhoneFace" type="TextureRect" parent="UI/Split/Phone/SubViewportContainer/SubViewport/PhoneBack" unique_id=340234332]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -95,15 +117,12 @@ grow_vertical = 2
 texture = ExtResource("5_02kkc")
 expand_mode = 3
 
-[node name="PhoneFront" type="TextureRect" parent="UI/Split/Phone/PhoneBack" unique_id=972688909]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="PhoneFront" type="TextureRect" parent="UI/Split/Phone" unique_id=972688909]
+texture_filter = 1
+layout_mode = 2
 texture = ExtResource("5_mf81u")
 expand_mode = 3
+stretch_mode = 5
 
 [node name="RightPart" type="MarginContainer" parent="UI/Split" unique_id=232028529]
 layout_mode = 2
