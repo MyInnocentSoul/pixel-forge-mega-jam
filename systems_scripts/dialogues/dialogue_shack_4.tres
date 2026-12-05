@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://br7l6m6t4e07f"]
+
+[ext_resource type="Script" uid="uid://8qy0ygb8nwmu" path="res://systems_scripts/dialogue_data.gd" id="1_chp4e"]
+
+[resource]
+script = ExtResource("1_chp4e")
+id = &"shack_4"
+lines = Array[String](["What took you so long?", "Are the woods way too heavy for you or something..?", "I hope you didn't try to feed the cows.", "They can bite your fingers off. {scary,4,unexpected}", "Well... You are a weird one.", "I don't usually invite strangers, but...", "You seem to mean no harm.", "Hm...", "Fine. Come. {happy,6,weird}"])
+metadata/_custom_type_script = "uid://8qy0ygb8nwmu"

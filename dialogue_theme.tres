@@ -7,5 +7,5 @@ bg_color = Color(0, 0, 0, 0.78431374)
 
 [resource]
 default_font = ExtResource("1_jcyhk")
-default_font_size = 42
+default_font_size = 44
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_l5ukw")

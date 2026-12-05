@@ -1,5 +1,6 @@
 extends Node
 
+@export var wrong_emotion_replies: WrongEmotionReplies
 @export var dialogues: Array[DialogueData] = []
 @export var text_speed: float = 1
 
@@ -16,28 +17,44 @@ var show_char : float = 0.0
 var show_line : int = 0
 var emotion_submitted = false
 var current_text : String = ""
-var time_skip : bool = false
 var time : float = 0.0
-var expected_emotion: String = &""
+var expected_emotion : StringName = &""
+var wrong_reply_key : StringName = &""
+var current_emotion : StringName = &"Scary"
 
 var emotion_tag := RegEx.create_from_string(
-	r"\{([a-zA-Z0-9_]*),\s*([0-9]+(?:\.[0-9]+)?)\}\s*$"
+	r"\{\s*([a-zA-Z0-9_]+)\s*,\s*([0-9]+(?:\.[0-9]+)?)\s*,\s*([a-zA-Z0-9_]+)\s*\}\s*$"
 )
 
 
 signal end_of_dialogue(key : StringName)
-
-
-func timer_end() -> void:
-	time_skip = true
-
 
 func dialogue_click() -> void:
 	if (expected_emotion == &""):
 		submit_emotion()
 
 func submit_emotion() -> void:
-	emotion_submitted = true
+	var _do_next := false
+	var _current_dialogue := dialogues[current_dialogue_num]
+	var _current_line := _current_dialogue.lines[show_line]
+	
+	if dialogue_text.visible_ratio < 1:
+		dialogue_text.visible_ratio = 1
+	else:
+		_do_next = true
+	
+	print(["current_emotion",current_emotion,"expected_emotion",expected_emotion])
+
+	if _do_next:
+		if (expected_emotion == &"") or (current_emotion == expected_emotion):
+			print("show_line",show_line,"_current_dialogue.lines.size()",_current_dialogue.lines.size())
+			if show_line >= _current_dialogue.lines.size()-1:
+				dialogue_end()
+			else:
+				dialogue_set_line(show_line+1)
+		else:
+			dialogue_set_wrong()
+	
 
 func start_dialogue(id : StringName) -> bool:
 	if (dialogue_ongonig):
@@ -57,23 +74,38 @@ func start_dialogue(id : StringName) -> bool:
 
 
 func dialogue_set_line(line) -> void:
-	show_char = 0
+	dialogue_params_reset()
 	show_line = line
-	dialogue_text.visible_characters = 0
 	var _raw_line : = dialogues[current_dialogue_num].lines[show_line]
 	var _tag := emotion_tag.search(_raw_line)
 	if _tag == null:
 		current_text = _raw_line
 		expected_emotion = &""
 		time = 0.0
+		wrong_reply_key = &""
 		dialogue_timer.stop()
 	else:
 		current_text = _raw_line.left(_tag.get_start()).strip_edges(false, true)
 		expected_emotion = _tag.get_string(1)
 		time = _tag.get_string(2).to_float()
+		wrong_reply_key = _tag.get_string(3)
 		dialogue_timer.wait_time = time
 		dialogue_timer.start()
 	dialogue_text.text = current_text
+
+
+func dialogue_set_wrong() -> void:
+	dialogue_params_reset()
+	current_text = wrong_emotion_replies.replies[wrong_reply_key]
+	dialogue_text.text = current_text
+	expected_emotion = &""
+	time = 0.0
+	wrong_reply_key = &""
+	dialogue_timer.stop()
+
+func dialogue_params_reset() -> void:
+	show_char = 0
+	dialogue_text.visible_characters = 0
 
 
 func dialogue_end() -> void:
@@ -92,7 +124,7 @@ func _ready() -> void:
 	Global.dialogue_system = self
 	dialogue_panel.visible = false
 	end_of_dialogue.connect(Global.event_system.report_fact)
-	dialogue_timer.timeout.connect(timer_end)
+	dialogue_timer.timeout.connect(submit_emotion)
 	emotion_button.pressed.connect(submit_emotion)
 
 
@@ -100,7 +132,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var _current_dialogue := dialogues[current_dialogue_num]
 	var _current_line := _current_dialogue.lines[show_line]
-	var _do_next := false
 	
 	if dialogue_ongonig:
 		show_char = clamp( show_char+text_speed*delta, 0, _current_line.length() )
@@ -108,26 +139,10 @@ func _physics_process(delta: float) -> void:
 		#print(["show_char",show_char,"dialogue_text.visible_characters",dialogue_text.visible_characters,"_current_line",_current_line])
 	else:
 		dialogue_text.visible_characters = 0
-	
-	if time_skip:
-		time_skip = false
-		_do_next = true
-	elif emotion_submitted:
-		emotion_submitted = false
-		if dialogue_text.visible_ratio < 1:
-			dialogue_text.visible_ratio = 1
-		else:
-			_do_next = true
-			
-	if _do_next:
-		print("show_line",show_line,"_current_dialogue.lines.size()",_current_dialogue.lines.size())
-		if show_line >= _current_dialogue.lines.size()-1:
-			dialogue_end()
-		else:
-			dialogue_set_line(show_line+1)
 
 	if (expected_emotion != &""):
 		emotion_button.visible = true
+		emotion_button.text = current_emotion
 		gauge_panel.visible = true
 		gauge_panel.max_value = time
 		gauge_panel.value = dialogue_timer.time_left

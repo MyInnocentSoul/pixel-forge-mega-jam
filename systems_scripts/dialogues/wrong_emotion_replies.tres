@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WrongEmotionReplies" format=3 uid="uid://d2po4vw7dkuqm"]
+
+[ext_resource type="Script" uid="uid://cwtx73yq5rocu" path="res://systems_scripts/wrong_emotion_replies.gd" id="1_evovn"]
+
+[resource]
+script = ExtResource("1_evovn")
+replies = Dictionary[StringName, String]({
+&"did_you": "Did you just...",
+&"huh": "Huh..?",
+&"no_smile": "Was that a smile?",
+&"unexpected": "That's unexpected...",
+&"was_that": "Was that...",
+&"weird": "You are weird. I hope I won't regret this..."
+})

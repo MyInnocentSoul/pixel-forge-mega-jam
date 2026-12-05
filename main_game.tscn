@@ -11,6 +11,12 @@
 [ext_resource type="Texture2D" uid="uid://crq2bk06fqhoh" path="res://placeholders/spr_phone_front.png" id="5_mf81u"]
 [ext_resource type="Script" uid="uid://cykkne4v33lhc" path="res://systems_scripts/dialogue_system.gd" id="6_2pltu"]
 [ext_resource type="Script" uid="uid://8qy0ygb8nwmu" path="res://systems_scripts/dialogue_data.gd" id="7_f52ns"]
+[ext_resource type="Resource" uid="uid://d2po4vw7dkuqm" path="res://systems_scripts/dialogues/wrong_emotion_replies.tres" id="11_krmtw"]
+[ext_resource type="Resource" uid="uid://babktl71hjgqs" path="res://systems_scripts/dialogues/test_dialogue_1.tres" id="12_aomqu"]
+[ext_resource type="Resource" uid="uid://d1ehaogt1rgij" path="res://systems_scripts/dialogues/dialogue_shack_1.tres" id="14_qpaub"]
+[ext_resource type="Resource" uid="uid://o7imvtwco6ib" path="res://systems_scripts/dialogues/dialogue_shack_2.tres" id="15_an1vu"]
+[ext_resource type="Resource" uid="uid://bq1qyh0kax6un" path="res://systems_scripts/dialogues/dialogue_shack_3.tres" id="16_an1vu"]
+[ext_resource type="Resource" uid="uid://br7l6m6t4e07f" path="res://systems_scripts/dialogues/dialogue_shack_4.tres" id="17_borgi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o4ny4"]
 shader = ExtResource("2_dugkq")
@@ -40,18 +46,6 @@ script = ExtResource("3_story_event")
 id = &"test_dialogue_2"
 objective = "Talk to NPC again"
 metadata/_custom_type_script = "uid://bjaplg2o1hjbn"
-
-[sub_resource type="Resource" id="Resource_2pltu"]
-script = ExtResource("7_f52ns")
-id = &"test_dialogue_1"
-lines = Array[String](["Who's there? {sad,5}", "I didn't call you", "Fuck off"])
-metadata/_custom_type_script = "uid://8qy0ygb8nwmu"
-
-[sub_resource type="Resource" id="Resource_f52ns"]
-script = ExtResource("7_f52ns")
-id = &"test_dialogue_2"
-lines = Array[String](["Are you still here?", "I said FUCK YOU"])
-metadata/_custom_type_script = "uid://8qy0ygb8nwmu"
 
 [node name="MainGame" type="Node" unique_id=1706614314]
 script = ExtResource("1_1oj5k")
@@ -136,13 +130,13 @@ size_flags_horizontal = 4
 
 [node name="DialoguePanel" type="PanelContainer" parent="UI/Split/RightPart/VBoxContainer" unique_id=697198452]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(500, 100)
+custom_minimum_size = Vector2(500, 130)
 layout_mode = 2
 
 [node name="DialogueText" type="RichTextLabel" parent="UI/Split/RightPart/VBoxContainer/DialoguePanel" unique_id=1261266723]
 unique_name_in_owner = true
 layout_mode = 2
-text = "This is my temporary text hell yeah!"
+text = "This is my text dude"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
@@ -191,7 +185,8 @@ events = Array[ExtResource("3_story_event")]([SubResource("Resource_l5ukw"), Sub
 
 [node name="DialogueSystem" type="Node" parent="." unique_id=1667840563]
 script = ExtResource("6_2pltu")
-dialogues = Array[ExtResource("7_f52ns")]([SubResource("Resource_2pltu"), SubResource("Resource_f52ns")])
+wrong_emotion_replies = ExtResource("11_krmtw")
+dialogues = Array[ExtResource("7_f52ns")]([ExtResource("12_aomqu"), ExtResource("14_qpaub"), ExtResource("15_an1vu"), ExtResource("16_an1vu"), ExtResource("17_borgi")])
 text_speed = 50.0
 
 [node name="DialogueTimer" type="Timer" parent="DialogueSystem" unique_id=1005162612]

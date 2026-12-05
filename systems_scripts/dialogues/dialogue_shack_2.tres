@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://o7imvtwco6ib"]
+
+[ext_resource type="Script" uid="uid://8qy0ygb8nwmu" path="res://systems_scripts/dialogue_data.gd" id="1_txyk5"]
+
+[resource]
+script = ExtResource("1_txyk5")
+id = &"shack_2"
+lines = Array[String](["So, the bulbs are all broken. They were pretty old.", "Or did you do something weird? {surprised,6,was_that}", "Never mind, you did turn the generator on.", "It's probably not your fault.", "But this way I can't tell if you are a human or...", "You've probably heard IT sneaking around the forest, didn't you? {scared,6,unexpected}", "Well... I hope it didn't notice you.", "I could let you in, but... Only for tonight.", "That's why you came here, am I right? {happy,6,huh}", "Anyway, I need something from the outside.", "I left some dog food near the generator.", "Take it and feed the dog. The doghouse is on the other side.", "And don't forget to turn the generator off!", "I'm not that rich."])
+metadata/_custom_type_script = "uid://8qy0ygb8nwmu"
