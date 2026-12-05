@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dk7475sy2purw"]
+
+[ext_resource type="PackedScene" uid="uid://drgt4vp1bkro0" path="res://level/models/logs/logs.tscn" id="1_ubfej"]
+
+[node name="LogsStacked" type="Node3D" unique_id=453453931]
+
+[node name="Logs" parent="." unique_id=1655300200 instance=ExtResource("1_ubfej")]
+
+[node name="Logs2" parent="." unique_id=1704015062 instance=ExtResource("1_ubfej")]
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 0, 0, 0.48000002)
+
+[node name="Logs3" parent="." unique_id=717763140 instance=ExtResource("1_ubfej")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 0, 0, -0.44000003)
+
+[node name="Logs4" parent="." unique_id=1950969523 instance=ExtResource("1_ubfej")]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, -0.42261827, 0, 0.42261827, 0.90630776, -0.049999997, 0.37, 0.14000002)
+
+[node name="Logs5" parent="." unique_id=143708281 instance=ExtResource("1_ubfej")]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0.36, -0.4)
+
+[node name="Logs6" parent="." unique_id=700404545 instance=ExtResource("1_ubfej")]
+transform = Transform3D(1, 0, 0, 0, -0.49999997, 0.8660253, 0, -0.8660253, -0.49999997, -0.1, 0.3, 1.1)
+
+[node name="Logs7" parent="." unique_id=2131260628 instance=ExtResource("1_ubfej")]
+transform = Transform3D(0.9659258, 0.22414388, -0.1294095, 0, -0.49999997, -0.86602545, -0.25881904, 0.8365163, -0.48296288, -0.1, 0.3, -1.11)
+
+[node name="Logs8" parent="." unique_id=201525267 instance=ExtResource("1_ubfej")]
+transform = Transform3D(1, 0, 0, 0, -0.9659258, 0.25881907, 0, -0.25881907, -0.9659258, -0.1, 0.77000004, 0.7)

@@ -40,6 +40,7 @@ func submit_emotion() -> void:
 	
 	if dialogue_text.visible_ratio < 1:
 		dialogue_text.visible_ratio = 1
+		show_char = float(dialogue_text.get_total_character_count())
 	else:
 		_do_next = true
 	
@@ -134,7 +135,7 @@ func _physics_process(delta: float) -> void:
 	var _current_line := _current_dialogue.lines[show_line]
 	
 	if dialogue_ongonig:
-		show_char = clamp( show_char+text_speed*delta, 0, _current_line.length() )
+		show_char = clamp( show_char+text_speed*delta, 0, current_text.length() )
 		dialogue_text.visible_characters = floori(show_char)
 		#print(["show_char",show_char,"dialogue_text.visible_characters",dialogue_text.visible_characters,"_current_line",_current_line])
 	else:

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cdw4xgnia10wl"]
+
+[ext_resource type="PackedScene" uid="uid://cq40y3rwl2u2g" path="res://level/models/dog food/dog_food.blend" id="1_bbt7y"]
+
+[node name="DogFoodPicked" type="Node3D" unique_id=443463013]
+
+[node name="DogFoodHold" parent="." unique_id=168372492 instance=ExtResource("1_bbt7y")]
+transform = Transform3D(-0.7244444, 0.38822854, 1.2547745, -0.14871584, 1.399519, -0.5188738, -1.305015, -0.37499997, -0.6374252, 0.30547106, -0.4480728, -0.6955637)
+
+[node name="Cube" parent="DogFoodHold" index="0" unique_id=1453937252]
+cast_shadow = 0
+
+[editable path="DogFoodHold"]

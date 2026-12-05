@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dt4g6swjgvh47"]
+
+[ext_resource type="Script" uid="uid://ch5ovy2r3605" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="PackedScene" uid="uid://cdw4xgnia10wl" path="res://level/models/dog food/dog_food_picked.tscn" id="2_g1dw6"]
+[ext_resource type="Texture2D" uid="uid://dncp3sgfxnbs1" path="res://icon.svg" id="2_rkbax"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_o4ny4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o4ny4"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1692323373]
+script = ExtResource("1_oul6g")
+AIM_X = 0.65
+
+[node name="PlayerBob" type="MeshInstance3D" parent="." unique_id=978899113]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_o4ny4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1022763480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_o4ny4")
+
+[node name="Head" type="Node3D" parent="." unique_id=2034953733]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=388605978]
+unique_name_in_owner = true
+
+[node name="CameraRaycast" type="RayCast3D" parent="Head/Camera3D" unique_id=1549338958]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -2.5)
+
+[node name="HoldingThings" type="Node3D" parent="Head/Camera3D" unique_id=642933189]
+
+[node name="DogFoodHold" parent="Head/Camera3D" unique_id=443463013 instance=ExtResource("2_g1dw6")]
+unique_name_in_owner = true
+
+[node name="PlayerGUI" type="CanvasLayer" parent="." unique_id=705603121]
+
+[node name="AimCross" type="TextureRect" parent="PlayerGUI" unique_id=1473967068]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -16.0
+grow_horizontal = 2
+texture = ExtResource("2_rkbax")
+expand_mode = 1
+stretch_mode = 5

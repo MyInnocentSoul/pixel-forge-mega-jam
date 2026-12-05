@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dt4g6swjgvh47"]
+
+[ext_resource type="Script" uid="uid://ch5ovy2r3605" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="Texture2D" uid="uid://dncp3sgfxnbs1" path="res://icon.svg" id="2_rkbax"]
+[ext_resource type="PackedScene" uid="uid://cq40y3rwl2u2g" path="res://level/models/dog food/dog_food.blend" id="3_g1dw6"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_o4ny4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o4ny4"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1692323373]
+script = ExtResource("1_oul6g")
+SPEED = null
+JUMP_VELOCITY = null
+CAN_JUMP = null
+AIM_X = 0.65
+
+[node name="PlayerBob" type="MeshInstance3D" parent="." unique_id=978899113]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_o4ny4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1022763480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_o4ny4")
+
+[node name="Head" type="Node3D" parent="." unique_id=2034953733]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=388605978]
+unique_name_in_owner = true
+
+[node name="CameraRaycast" type="RayCast3D" parent="Head/Camera3D" unique_id=1549338958]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -2.5)
+
+[node name="HoldingThings" type="Node3D" parent="Head/Camera3D" unique_id=642933189]
+
+[node name="DogFoodHold" parent="Head/Camera3D/HoldingThings" unique_id=168372492 instance=ExtResource("3_g1dw6")]
+unique_name_in_owner = true
+transform = Transform3D(-0.7244444, 0.38822854, 1.2547745, -0.14871584, 1.399519, -0.5188738, -1.305015, -0.37499997, -0.6374252, 0.30547106, -0.4480728, -0.6955637)
+visible = false
+
+[node name="PlayerGUI" type="CanvasLayer" parent="." unique_id=705603121]
+
+[node name="AimCross" type="TextureRect" parent="PlayerGUI" unique_id=1473967068]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -16.0
+grow_horizontal = 2
+texture = ExtResource("2_rkbax")
+expand_mode = 1
+stretch_mode = 5

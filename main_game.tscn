@@ -12,7 +12,6 @@
 [ext_resource type="Script" uid="uid://cykkne4v33lhc" path="res://systems_scripts/dialogue_system.gd" id="6_2pltu"]
 [ext_resource type="Script" uid="uid://8qy0ygb8nwmu" path="res://systems_scripts/dialogue_data.gd" id="7_f52ns"]
 [ext_resource type="Resource" uid="uid://d2po4vw7dkuqm" path="res://systems_scripts/dialogues/wrong_emotion_replies.tres" id="11_krmtw"]
-[ext_resource type="Resource" uid="uid://babktl71hjgqs" path="res://systems_scripts/dialogues/test_dialogue_1.tres" id="12_aomqu"]
 [ext_resource type="Resource" uid="uid://d1ehaogt1rgij" path="res://systems_scripts/dialogues/dialogue_shack_1.tres" id="14_qpaub"]
 [ext_resource type="Resource" uid="uid://o7imvtwco6ib" path="res://systems_scripts/dialogues/dialogue_shack_2.tres" id="15_an1vu"]
 [ext_resource type="Resource" uid="uid://bq1qyh0kax6un" path="res://systems_scripts/dialogues/dialogue_shack_3.tres" id="16_an1vu"]
@@ -186,7 +185,7 @@ events = Array[ExtResource("3_story_event")]([SubResource("Resource_l5ukw"), Sub
 [node name="DialogueSystem" type="Node" parent="." unique_id=1667840563]
 script = ExtResource("6_2pltu")
 wrong_emotion_replies = ExtResource("11_krmtw")
-dialogues = Array[ExtResource("7_f52ns")]([ExtResource("12_aomqu"), ExtResource("14_qpaub"), ExtResource("15_an1vu"), ExtResource("16_an1vu"), ExtResource("17_borgi")])
+dialogues = Array[ExtResource("7_f52ns")]([ExtResource("14_qpaub"), ExtResource("15_an1vu"), ExtResource("16_an1vu"), ExtResource("17_borgi")])
 text_speed = 50.0
 
 [node name="DialogueTimer" type="Timer" parent="DialogueSystem" unique_id=1005162612]

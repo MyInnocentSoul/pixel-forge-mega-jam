@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://b0ye8hiipgllp"]
 
+[ext_resource type="Script" uid="uid://detd7rsk8kcoq" path="res://level/models/dog food/dog_food.gd" id="1_3gawm"]
 [ext_resource type="PackedScene" uid="uid://cq40y3rwl2u2g" path="res://level/models/dog food/dog_food.blend" id="1_iemm0"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_iemm0"]
 points = PackedVector3Array(-0.21459816, -3.7908554e-05, -0.080865785, -0.21459816, -3.7908554e-05, 0.25, -0.19453914, 0.49887532, 0.094445154, -0.19453914, 0.47835237, 0.07342598, -0.20584589, 0.19992417, -0.020431608, 0.21321596, -3.7908554e-05, -0.080865785, -0.18164107, -0.19999999, -0.06117448, -0.18164107, -0.19999999, 0.23390366, 0.21321596, -3.7908554e-05, 0.25, -0.19227779, 0.43429637, 0.14399728, -0.20584589, 0.19992417, 0.19999443, -0.19453914, 0.4979176, 0.114492714, 0.19458075, 0.49887532, 0.094445154, 0.19458075, 0.47835237, 0.07342598, 0.20308177, 0.19992417, -0.020431608, 0.17435424, -0.19999999, -0.06117448, 0.17435424, -0.19999999, 0.23390366, 0.19458075, 0.4979176, 0.114492714, 0.19550206, 0.43429637, 0.14399728)
 
 [node name="DogFood" type="StaticBody3D" unique_id=725719480]
+script = ExtResource("1_3gawm")
 
 [node name="dog_food" parent="." unique_id=168372492 instance=ExtResource("1_iemm0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

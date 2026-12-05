@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dt4g6swjgvh47"]
 
 [ext_resource type="Script" uid="uid://ch5ovy2r3605" path="res://player/player.gd" id="1_oul6g"]
-[ext_resource type="Texture2D" uid="uid://dncp3sgfxnbs1" path="res://icon.svg" id="2_rkbax"]
+[ext_resource type="PackedScene" uid="uid://cdw4xgnia10wl" path="res://level/models/dog food/dog_food_picked.tscn" id="2_g1dw6"]
+[ext_resource type="PackedScene" uid="uid://bj2wb2b7tfklf" path="res://level/models/logs/logs_hold.tscn" id="3_yw30f"]
+[ext_resource type="Theme" uid="uid://ybbbndupcbm7" path="res://dialogue_theme.tres" id="4_yw30f"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_o4ny4"]
 
@@ -31,9 +33,18 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 target_position = Vector3(0, 0, -2.5)
 
+[node name="HoldingThings" type="Node3D" parent="Head/Camera3D" unique_id=642933189]
+
+[node name="DogFoodHold" parent="Head/Camera3D/HoldingThings" unique_id=443463013 instance=ExtResource("2_g1dw6")]
+unique_name_in_owner = true
+
+[node name="LogsHold" parent="Head/Camera3D/HoldingThings" unique_id=1637213640 instance=ExtResource("3_yw30f")]
+unique_name_in_owner = true
+transform = Transform3D(-0.951188, 0.047920845, -0.3048679, 0.06139511, 0.99750847, -0.034758136, 0.30244267, -0.051778793, -0.9517601, 0.44829923, -0.3765366, -0.57324344)
+
 [node name="PlayerGUI" type="CanvasLayer" parent="." unique_id=705603121]
 
-[node name="AimCross" type="TextureRect" parent="PlayerGUI" unique_id=1473967068]
+[node name="AimCross" type="Label" parent="PlayerGUI" unique_id=1514238634]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 32)
 anchors_preset = -1
@@ -41,8 +52,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -16.0
 offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
 grow_horizontal = 2
-texture = ExtResource("2_rkbax")
-expand_mode = 1
-stretch_mode = 5
+theme = ExtResource("4_yw30f")
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=430556631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4427665, 0)
+light_energy = 0.1
+omni_range = 10.0

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b5kylacn4qoaj"]
+
+[ext_resource type="PackedScene" uid="uid://c5cibeybp1vhv" path="res://level/models/gen_low_poly/Generator.fbx" id="1_2pek5"]
+[ext_resource type="Script" uid="uid://cvabduogs2vh" path="res://level/models/gen_low_poly/gen_low_poly.gd" id="1_uk16c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uk16c"]
+size = Vector3(0.008366602, 0.010199999, 0.0066000028)
+
+[node name="GenLowPoly" type="StaticBody3D" unique_id=814536572]
+script = ExtResource("1_uk16c")
+
+[node name="Generator" parent="." unique_id=807741858 instance=ExtResource("1_2pek5")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=30308429]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0.013330067, 0.3300001, -3.933908e-08)
+shape = SubResource("BoxShape3D_uk16c")

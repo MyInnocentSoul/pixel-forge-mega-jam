@@ -1,10 +1,13 @@
+class_name Player
 extends CharacterBody3D
 
 @onready var head: Node3D = %Head
 @onready var camera: Camera3D = %Camera3D
 @onready var camera_raycast: RayCast3D = %CameraRaycast
-@onready var interact_with: TextureRect = %AimCross
+@onready var interact_with: Label = %AimCross
 @onready var player_bob: MeshInstance3D = %PlayerBob
+@onready var dog_food_hold: Node3D = %DogFoodHold
+@onready var logs_hold: Node3D = %LogsHold
 
 @export var SPEED : float = 5.0
 @export var JUMP_VELOCITY : float = 4.5
@@ -22,6 +25,8 @@ func _ready() -> void:
 	player_bob.visible = false
 	get_viewport().size_changed.connect(_update_camera_framing)
 	_update_camera_framing()
+	dog_food_hold.visible = false
+	logs_hold.visible = false
 
 
 #input до интерфейса, unhandled_input после интерфейса
@@ -43,7 +48,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("action"):
 		if Global.gamemode == Global.GAMEMODE.WALK:
 			if can_interact:
-				raycast_target.call(&"interact")
+				raycast_target.interact(self)
 		else:
 			Global.dialogue_system.dialogue_click()
 
@@ -86,8 +91,15 @@ func _physics_process(delta: float) -> void:
 	can_interact = false
 	if (raycast_target != null):
 		if raycast_target.has_method(&"interact"):
-			can_interact = true
-	interact_with.visible = can_interact
+			if raycast_target.has_method(&"can_interact"):
+				can_interact = raycast_target.can_interact()
+			else:
+				can_interact = true
+	
+	if Global.gamemode == Global.GAMEMODE.WALK:
+		interact_with.visible = can_interact
+	else:
+		interact_with.visible = false
 
 
 
@@ -100,3 +112,17 @@ func _update_camera_framing() -> void:
 	camera.set_frustum(_near_height, _offset, camera.near, camera.far)
 	interact_with.anchor_left = AIM_X
 	interact_with.anchor_right = AIM_X
+
+
+func pick_logs() -> void:
+	logs_hold.visible = true
+
+func throw_logs() -> void:
+	logs_hold.visible = false
+
+
+func pick_dog_food() -> void:
+	dog_food_hold.visible = true
+
+func throw_dog_food() -> void:
+	dog_food_hold.visible = false
