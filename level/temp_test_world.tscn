@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://b5kylacn4qoaj" path="res://level/models/gen_low_poly/gen_low_poly.tscn" id="15_t314b"]
 [ext_resource type="Script" uid="uid://bna2f6o4h2uu4" path="res://level/lanterns_controller.gd" id="16_qxqdx"]
 [ext_resource type="PackedScene" uid="uid://dxpreblh4pdmv" path="res://level/models/Lantern/lantern.tscn" id="16_u2ktk"]
+[ext_resource type="AudioStream" uid="uid://dam5rvat8aw8a" path="res://sounds/sfx_lamp_broke.ogg" id="18_weh3b"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_o4ny4"]
 
@@ -104,6 +105,31 @@ points = PackedVector3Array(-0.50950515, 0.2926163, -0.4946714, -0.50950515, 0.2
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qhknd"]
 points = PackedVector3Array(0.165, 0, 0.8919526, 0.14287294, 0.082467705, 0.8919526, 0.090930894, 0.052491188, 0.9619827, 0.10498239, 0, 0.9619827, 0.090930894, -0.052523494, 0.9619827, 0.14287294, -0.0825, 0.8919526, 0.08224158, -0.047516644, 0, 0.09496869, 0, 0, 0.08224158, 0.04748434, 0, 0.082467705, 0.14287294, 0.8919526, 0.052491188, 0.090930894, 0.9619827, 0.012016445, 0.012016445, 1.002, 0.01699099, 0, 1.002, 0.012016445, -0.012048751, 1.002, 0.052491188, -0.0909632, 0.9619827, 0.082467705, -0.14290525, 0.8919526, 0.04748434, -0.082273886, 0, 0.04748434, 0.08224158, 0, 0, 0.165, 0.8919526, 0, 0.10498239, 0.9619827, 0, 0.01699099, 1.002, 0, -0.017023295, 1.002, 0, -0.10501468, 0.9619827, 0, -0.165, 0.8919526, 0, -0.09500098, 0, 0, 0.09496869, 0, -0.0825, 0.14287294, 0.8919526, -0.052523494, 0.090930894, 0.9619827, -0.047516644, 0.08224158, 0, -0.012048751, 0.012016445, 1.002, -0.012048751, -0.012048751, 1.002, -0.052523494, -0.0909632, 0.9619827, -0.0825, -0.14290525, 0.8919526, -0.047516644, -0.082273886, 0, -0.14290525, 0.082467705, 0.8919526, -0.0909632, 0.052491188, 0.9619827, -0.082273886, 0.04748434, 0, -0.017023295, 0, 1.002, -0.0909632, -0.052523494, 0.9619827, -0.14290525, -0.0825, 0.8919526, -0.082273886, -0.047516644, 0, -0.165, 0, 0.8919526, -0.09500098, 0, 0, -0.10501468, 0, 0.9619827)
+
+[sub_resource type="Animation" id="Animation_weh3b"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_x7odm"]
+resource_name = "color_effect"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.2, 0.3, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.19607843), Color(1, 1, 1, 0.5921569), Color(0, 0, 0, 0.54901963), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_58aj8"]
+_data = {
+&"RESET": SubResource("Animation_weh3b"),
+&"color_effect": SubResource("Animation_x7odm")
+}
 
 [node name="TempTestWorld" type="Node3D" unique_id=852490640]
 script = ExtResource("1_nwbfg")
@@ -196,9 +222,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 3.5)
 lanterns_controller = NodePath("../LanternsController")
 
-[node name="LanternsController" type="Node3D" parent="." unique_id=63538396]
+[node name="LanternsController" type="Node3D" parent="." unique_id=63538396 node_paths=PackedStringArray("sound_play", "animation_play")]
 script = ExtResource("16_qxqdx")
-blink_durations = Array[float]([1.0, 0.11, 0.3, 0.12, 0.15, 0.1, 0.1])
+blink_durations = Array[float]([0.1, 0.1, 0.3, 1.0, 0.5, 1.0, 0.3, 0.3, 0.1, 0.3, 0.1, 0.11, 0.15, 0.13, 0.12, 0.13, 0.15, 0.13, 0.15])
+sound_play = NodePath("LanternSound")
+animation_play = NodePath("AnimationPlayer")
 
 [node name="Lantern" parent="LanternsController" unique_id=2049117223 instance=ExtResource("16_u2ktk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 2.5)
@@ -211,6 +239,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 6)
 
 [node name="Lantern4" parent="LanternsController" unique_id=1149699958 instance=ExtResource("16_u2ktk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -4)
+
+[node name="LanternSound" type="AudioStreamPlayer3D" parent="LanternsController" unique_id=977550258]
+stream = ExtResource("18_weh3b")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="ColorRect" type="ColorRect" parent="LanternsController" unique_id=104257362]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.078748465)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LanternsController" unique_id=780043121]
+libraries/ = SubResource("AnimationLibrary_58aj8")
 
 [editable path="gen"]
 [editable path="light"]

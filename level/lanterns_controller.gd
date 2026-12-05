@@ -8,6 +8,8 @@ var lanterns_enabled : = false
 var toggled : = false
 
 @export var blink_durations: Array[float] = [0.6, 0.15, 0.25, 0.1, 0.3]
+@export var sound_play: AudioStreamPlayer3D
+@export var animation_play: AnimationPlayer
 var blink_tween: Tween
 
 
@@ -23,27 +25,28 @@ func lanterns_toggle() -> void:
 	if toggled:
 		return
 	toggled = true
+	
+	if (sound_play != null):
+		sound_play.play()
 
-	if blink_tween != null and blink_tween.is_valid():
-		blink_tween.kill()
-		blink_tween = null
-		lanterns_disable()
+	#if blink_tween != null and blink_tween.is_valid():
+	#	blink_tween.kill()
+	#	blink_tween = null
+	#	lanterns_disable()
 
 	blink_tween = create_tween()
-	for i in range(blink_durations.size()):
+	var _array_size = blink_durations.size()
+	for i in range(_array_size):
 		var set_phase: Callable
-		if i % 2 == 0:
+		if (i == _array_size-3):
+			set_phase = lantern_effect
+		elif i % 2 != 0:
 			set_phase = lanterns_enable
 		else:
 			set_phase = lanterns_disable
 		blink_tween.tween_callback(set_phase)
 		blink_tween.tween_interval(blink_durations[i])
 	blink_tween.tween_callback(lanterns_disable)
-
-	#if lanterns_enabled:
-	#	lanterns_disable()
-	#else:
-	#	lanterns_enable()
 
 
 func lanterns_enable() -> void:
@@ -58,3 +61,8 @@ func lanterns_disable() -> void:
 		var lights := lantern.get_node("LightsOnGroup") as Node3D
 		lights.visible = false
 	lanterns_enabled = false
+
+
+func lantern_effect() -> void:
+	animation_play.play("color_effect")
+	lanterns_disable()
