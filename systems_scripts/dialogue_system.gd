@@ -110,7 +110,7 @@ func dialogue_set_line(line) -> void:
 
 func dialogue_set_wrong() -> void:
 	dialogue_params_reset()
-	current_text = wrong_emotion_replies.replies[wrong_reply_key]
+	current_text = "[shake rate=10 level=10]"+wrong_emotion_replies.replies[wrong_reply_key]+"[/shake]"
 	dialogue_text.text = current_text
 	expected_emotion = &""
 	time = 0.0
@@ -149,11 +149,13 @@ func _physics_process(delta: float) -> void:
 	var _current_line := _current_dialogue.lines[show_line]
 	
 	if dialogue_ongonig:
-		var _show_char_was = show_char
-		show_char = clamp( show_char+text_speed*delta, 0, current_text.length() )
+		var _show_char_was := show_char
+		var _length := dialogue_text.get_total_character_count()
+		var _plain_text := dialogue_text.get_parsed_text()
+		show_char = clamp( show_char+text_speed*delta, 0, _length )
 		dialogue_text.visible_characters = floori(show_char)
-		if (show_char > _show_char_was) and (show_char < current_text.length()):
-			if !(current_text[show_char] in SILENT_CHARS):
+		if (show_char > _show_char_was) and (show_char < _length):
+			if !(_plain_text[show_char] in SILENT_CHARS):
 				chars_to_speak += 1
 				if ((chars_to_speak+4) % 5 == 0):
 					dialogue_sound.play()
