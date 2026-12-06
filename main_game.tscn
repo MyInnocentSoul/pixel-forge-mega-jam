@@ -17,8 +17,9 @@
 [ext_resource type="Resource" uid="uid://o7imvtwco6ib" path="res://systems_scripts/dialogues/dialogue_shack_2.tres" id="15_an1vu"]
 [ext_resource type="Resource" uid="uid://bq1qyh0kax6un" path="res://systems_scripts/dialogues/dialogue_shack_3.tres" id="16_an1vu"]
 [ext_resource type="Resource" uid="uid://br7l6m6t4e07f" path="res://systems_scripts/dialogues/dialogue_shack_4.tres" id="17_borgi"]
-[ext_resource type="AudioStream" uid="uid://mae7jb7ttq8n" path="res://sounds/sfx_speech_0.mp3" id="18_umrn2"]
-[ext_resource type="AudioStream" uid="uid://blrqy7xjvms4c" path="res://sounds/sfx_speech_1.mp3" id="19_2i4tw"]
+[ext_resource type="AudioStream" uid="uid://0hndb66t2v3h" path="res://sounds/voice/sfx_voice_deep_01.mp3" id="18_2i4tw"]
+[ext_resource type="AudioStream" uid="uid://vnes4x0n5xip" path="res://sounds/voice/sfx_voice_deep_02.mp3" id="19_euc45"]
+[ext_resource type="AudioStream" uid="uid://bmwhx5lqpgftc" path="res://sounds/voice/sfx_voice_deep_03.mp3" id="20_vn0ol"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o4ny4"]
 shader = ExtResource("2_dugkq")
@@ -52,9 +53,10 @@ metadata/_custom_type_script = "uid://bjaplg2o1hjbn"
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_borgi"]
 playback_mode = 1
 random_pitch = 1.0594631
-streams_count = 2
-stream_0/stream = ExtResource("18_umrn2")
-stream_1/stream = ExtResource("19_2i4tw")
+streams_count = 3
+stream_0/stream = ExtResource("18_2i4tw")
+stream_1/stream = ExtResource("19_euc45")
+stream_2/stream = ExtResource("20_vn0ol")
 
 [node name="MainGame" type="Node" unique_id=1706614314]
 process_mode = 3
@@ -345,5 +347,5 @@ one_shot = true
 [node name="DialogueSound" type="AudioStreamPlayer" parent="DialogueSystem" unique_id=1481425258]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_borgi")
-volume_db = -12.0
+volume_db = -20.0
 bus = &"Speech"

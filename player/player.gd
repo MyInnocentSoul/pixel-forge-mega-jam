@@ -10,6 +10,8 @@ extends CharacterBody3D
 @onready var logs_hold: Node3D = %LogsHold
 @onready var eyes: Node3D = %Eyes
 @onready var step_sound_player: AudioStreamPlayer = %StepSoundPlayer
+@onready var pick_item_player: AudioStreamPlayer = %PickItemPlayer
+@onready var trhow_item_player: AudioStreamPlayer = %TrhowItemPlayer
 
 @export var SPEED : float = 5.0
 @export var JUMP_VELOCITY : float = 4.5
@@ -152,14 +154,18 @@ func _update_camera_framing() -> void:
 
 
 func pick_logs() -> void:
+	pick_item_player.play()
 	logs_hold.visible = true
 
 func throw_logs() -> void:
 	logs_hold.visible = false
+	trhow_item_player.play()
 
 
 func pick_dog_food() -> void:
+	pick_item_player.play()
 	dog_food_hold.visible = true
 
 func throw_dog_food() -> void:
 	dog_food_hold.visible = false
+	trhow_item_player.play()

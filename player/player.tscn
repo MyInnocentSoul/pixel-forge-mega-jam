@@ -9,6 +9,8 @@
 [ext_resource type="AudioStream" uid="uid://dhi3qfvo4qi8h" path="res://sounds/sfx_walk_3.ogg" id="7_2ieo8"]
 [ext_resource type="AudioStream" uid="uid://c6ywvu1a60dab" path="res://sounds/sfx_walk_4.ogg" id="8_ebec5"]
 [ext_resource type="AudioStream" uid="uid://cjdbnpmvaxjpx" path="res://sounds/sfx_walk_5.ogg" id="9_yllr7"]
+[ext_resource type="AudioStream" uid="uid://dn50cj62twgll" path="res://sounds/sfx_pickup.ogg" id="10_8t03j"]
+[ext_resource type="AudioStream" uid="uid://b8w3w67icg30x" path="res://sounds/sfx_throw.ogg" id="11_2ieo8"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_o4ny4"]
 
@@ -89,8 +91,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4427665, 0)
 light_energy = 0.1
 omni_range = 10.0
 
-[node name="StepSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=165154707]
+[node name="Sounds" type="Node" parent="." unique_id=1614519113]
+
+[node name="StepSoundPlayer" type="AudioStreamPlayer" parent="Sounds" unique_id=165154707]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_yw30f")
 volume_db = -5.0
+bus = &"SFX"
+
+[node name="PickItemPlayer" type="AudioStreamPlayer" parent="Sounds" unique_id=334606703]
+unique_name_in_owner = true
+stream = ExtResource("10_8t03j")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="TrhowItemPlayer" type="AudioStreamPlayer" parent="Sounds" unique_id=1063345103]
+unique_name_in_owner = true
+stream = ExtResource("11_2ieo8")
+volume_db = -10.0
 bus = &"SFX"

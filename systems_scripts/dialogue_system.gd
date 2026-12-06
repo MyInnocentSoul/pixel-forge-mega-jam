@@ -146,7 +146,7 @@ func _physics_process(delta: float) -> void:
 		if (show_char > _show_char_was) and (show_char < current_text.length()):
 			if !(current_text[show_char] in SILENT_CHARS):
 				chars_to_speak += 1
-				if (chars_to_speak % 6 == 0):
+				if ((chars_to_speak+4) % 5 == 0):
 					dialogue_sound.play()
 
 		#print(["show_char",show_char,"dialogue_text.visible_characters",dialogue_text.visible_characters,"_current_line",_current_line])
