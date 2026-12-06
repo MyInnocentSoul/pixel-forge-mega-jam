@@ -1,16 +1,52 @@
 [gd_scene format=3 uid="uid://dpvmq3nvhjduv"]
 
 [ext_resource type="Script" uid="uid://elmn7a1cuwrf" path="res://level/models/doghouse/doghouse.gd" id="1_21rrt"]
+[ext_resource type="PackedScene" uid="uid://cuwt82n7jtt4y" path="res://level/models/doghouse/doghouse.fbx" id="2_rsj6m"]
+[ext_resource type="Material" uid="uid://cupy306e0ryvi" path="res://level/models/mat_darkness.tres" id="3_tk48j"]
+[ext_resource type="PackedScene" uid="uid://ddt1pwvydjm8t" path="res://level/models/bowl/bowl_fixed.fbx" id="4_r1wst"]
+[ext_resource type="Material" uid="uid://d2a5q2obwose1" path="res://level/models/bowl/mat_bowl_food.tres" id="5_6hi0t"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_o4ny4"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ntkwc"]
+size = Vector3(1.8000001, 1.8000001, 2.2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_o4ny4"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_o4ny4"]
+material = ExtResource("3_tk48j")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_ntkwc"]
+material = ExtResource("5_6hi0t")
+radius = 0.1
+height = 0.2
+radial_segments = 4
+rings = 2
+
+[sub_resource type="MultiMesh" id="MultiMesh_6hi0t"]
+transform_format = 1
+instance_count = 16
+mesh = SubResource("SphereMesh_ntkwc")
+buffer = PackedFloat32Array(0.36749864, 0, 0.8463119, 0.27202642, 0, -0.9226587, 0, 0.09899994, 0.8463119, 0, -0.36749864, 0.061872736, 1.0816048, 0, -0.120688334, -0.0049743517, 0, -1.0883174, 0, 0.09899993, -0.120688334, 0, -1.0816048, -0.19007882, -1.0044968, 0, 0.32908836, 0.31652924, 0, 1.0570302, 0, 0.09999994, -0.32908836, 0, -1.0044968, -0.11550261, 0.91723806, 0, -0.11181142, 0.11314257, 0, -0.92402786, 0, 0.09899994, -0.11181142, 0, -0.91723806, -0.286231, -0.31558987, 0, 0.94295335, 0.15444952, 0, 0.9943632, 0, 0.099999934, -0.94295335, 0, -0.31558987, -0.04391511, -0.52126193, 0, -0.86938864, 0.0826734, 0, -1.0136817, 0, 0.09899994, -0.86938864, 0, 0.52126193, 0.12601677, 0.8584406, 0, 0.6030481, 0.2966992, 0, 1.0490888, 0, 0.09999995, -0.6030481, 0, 0.8584406, 0.16379511, -0.13505162, 0, 1.0898628, 0.25789982, 0, -1.0981984, 0, 0.09899994, 1.0898628, 0, 0.13505162, -0.1292394, 0.405357, 0, -0.92384595, -0.0018235147, 0, -1.0088636, 0, 0.09899993, -0.92384595, 0, -0.405357, 0.007161815, 1.0486141, 0, -0.2624666, -0.1753661, 0, 1.0809627, 0, 0.09999994, 0.2624666, 0, 1.0486141, 0.10215185, -0.96349776, 0, -0.05288718, 0.103495196, 0, -0.9649482, 0, 0.09899995, -0.05288718, 0, 0.96349776, 0.06916074, -0.6704137, 0, 0.78184897, 0.19829163, 0, -1.0299234, 0, 0.09899994, 0.78184897, 0, 0.6704137, 0.12661552, -0.38797155, 0, -0.8658074, 0.08909988, 0, -0.94875944, 0, 0.09899993, -0.8658074, 0, 0.38797155, 0.1856995, 0.09759692, 0, -1.0551574, -0.12567739, 0, 1.0596614, 0, 0.09999995, 1.0551574, 0, 0.09759692, -0.089648746, -1.0111814, 0, 0.2214661, 0.07390568, 0, 1.0351498, 0, 0.09999994, -0.2214661, 0, -1.0111814, -0.16151902, 0.5820736, 0, 0.92904454, 0.36567253, 0, -1.0963273, 0, 0.09899993, 0.92904454, 0, -0.5820736, -0.035914537)
 
 [node name="Doghouse" type="StaticBody3D" unique_id=723999351]
 script = ExtResource("1_21rrt")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=17926584]
-shape = SubResource("BoxShape3D_o4ny4")
+[node name="doghouse" parent="." unique_id=979868281 instance=ExtResource("2_rsj6m")]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=993795709]
-mesh = SubResource("BoxMesh_o4ny4")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=25299536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.940697e-08, 0.90000004, 2.9802322e-08)
+shape = SubResource("BoxShape3D_ntkwc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=801237802]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.49999997, -0.8047837)
+mesh = SubResource("CylinderMesh_o4ny4")
+
+[node name="bowl_fixed" parent="." unique_id=353472770 instance=ExtResource("4_r1wst")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40000004, 0, -1.5)
+
+[node name="DogFood" type="MultiMeshInstance3D" parent="bowl_fixed" unique_id=45012276]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999964, 7.450581e-09, 0)
+visible = false
+multimesh = SubResource("MultiMesh_6hi0t")

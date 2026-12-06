@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bquc2iv365cww"]
 
 [ext_resource type="Material" uid="uid://c1byq0h7odv4k" path="res://placeholders/mat_prototype_gray.tres" id="1_5p6ai"]
-[ext_resource type="Script" uid="uid://c82xhsvydagu7" path="res://level/temp_test_world.gd" id="1_nwbfg"]
-[ext_resource type="PackedScene" uid="uid://fpqjf6cqdcq3" path="res://event_objects/test_event_npc/test_event_npc.tscn" id="9_0re15"]
 [ext_resource type="Environment" uid="uid://imich1t740jf" path="res://level/new_environment.tres" id="11_7xt0n"]
+[ext_resource type="PackedScene" uid="uid://bbq7f5ypcs6eb" path="res://level/models/house/house.tscn" id="12_2ygvd"]
+[ext_resource type="PackedScene" uid="uid://csqy5ee1vtglx" path="res://level/models/Lantern/lantern_fake.tscn" id="12_g3eey"]
 [ext_resource type="PackedScene" uid="uid://b0ye8hiipgllp" path="res://level/models/dog food/dog_food.tscn" id="12_j56f5"]
 [ext_resource type="PackedScene" uid="uid://dpvmq3nvhjduv" path="res://level/models/doghouse/doghouse.tscn" id="13_2ygvd"]
 [ext_resource type="PackedScene" uid="uid://dk7475sy2purw" path="res://level/models/logs/logs_stacked.tscn" id="14_g3eey"]
@@ -42,7 +42,6 @@ _data = {
 }
 
 [node name="TempTestWorld" type="Node3D" unique_id=852490640]
-script = ExtResource("1_nwbfg")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=951724466]
 
@@ -54,39 +53,54 @@ transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
 mesh = SubResource("PlaneMesh_ntkwc")
 surface_material_override/0 = ExtResource("1_5p6ai")
 
-[node name="TestEventSphere" parent="." unique_id=1372538827 instance=ExtResource("9_0re15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -4.5)
-
 [node name="Environment" type="Node" parent="." unique_id=2079613355]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1257895485]
 environment = ExtResource("11_7xt0n")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1163108617]
-transform = Transform3D(-0.6123724, 0.04736708, 0.78914917, 0.6123724, 0.65973955, 0.43559578, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+transform = Transform3D(-0.12682664, 0.6258355, -0.76957476, 0.61237246, 0.6597398, 0.4355958, 0.7803303, -0.4160212, -0.46691692, 0, 0, 0)
 light_color = Color(0.6392157, 0.7137255, 0.84313726, 1)
 light_energy = 0.25
 shadow_enabled = true
 directional_shadow_max_distance = 30.0
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1028566700]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.5, 0)
-visible = false
-light_energy = 3.0
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6, 2.5, -13.5)
+light_energy = 0.2
 spot_range = 6.5
-spot_angle = 38.53384
+spot_attenuation = 0.0
+spot_angle = 70.1105
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1820981873]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 17, 2.5, 4.5)
+light_energy = 0.2
+spot_range = 6.5
+spot_attenuation = 0.0
+spot_angle = 70.1105
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=392197722]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 12.5, 2.5, -13)
+light_energy = 0.2
+spot_range = 6.5
+spot_attenuation = 0.0
+spot_angle = 70.1105
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="." unique_id=1972392509]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 3.5, 2.5, -6)
+light_energy = 0.2
+spot_range = 6.5
+spot_attenuation = 0.0
+spot_angle = 70.1105
 
 [node name="DogFood" parent="." unique_id=725719480 instance=ExtResource("12_j56f5")]
-transform = Transform3D(1.4488888, 0, 0.3882286, 0, 1.5, 0, -0.3882286, 0, 1.4488888, 2, 0, 0.5)
-
-[node name="Doghouse" parent="." unique_id=723999351 instance=ExtResource("13_2ygvd")]
-transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -2.5, 0.5, 4.5)
+transform = Transform3D(-1.4488887, 0, -0.38822845, 0, 1.5, 0, 0.38822845, 0, -1.4488887, -5, 0, -15.5)
 
 [node name="LogsStacked" parent="." unique_id=453453931 instance=ExtResource("14_g3eey")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 12.5, 0, -13.5)
 
 [node name="GenLowPoly" parent="." unique_id=814536572 node_paths=PackedStringArray("lanterns_controller") instance=ExtResource("15_t314b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -14)
 lanterns_controller = NodePath("../LanternsController")
 
 [node name="LanternsController" type="Node3D" parent="." unique_id=63538396 node_paths=PackedStringArray("sound_play", "animation_play")]
@@ -96,16 +110,22 @@ sound_play = NodePath("LanternSound")
 animation_play = NodePath("AnimationPlayer")
 
 [node name="Lantern" parent="LanternsController" unique_id=2049117223 instance=ExtResource("16_u2ktk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
 
 [node name="Lantern2" parent="LanternsController" unique_id=1827803914 instance=ExtResource("16_u2ktk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 11.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -5)
 
 [node name="Lantern3" parent="LanternsController" unique_id=641550092 instance=ExtResource("16_u2ktk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -12.5)
 
 [node name="Lantern4" parent="LanternsController" unique_id=1149699958 instance=ExtResource("16_u2ktk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -16)
+
+[node name="Lantern5" parent="LanternsController" unique_id=895058700 instance=ExtResource("16_u2ktk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Lantern6" parent="LanternsController" unique_id=695745207 instance=ExtResource("16_u2ktk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 6)
 
 [node name="LanternSound" type="AudioStreamPlayer" parent="LanternsController" unique_id=1274677627]
 stream = ExtResource("18_weh3b")
@@ -123,3 +143,15 @@ color = Color(1, 1, 1, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="LanternsController" unique_id=780043121]
 libraries/ = SubResource("AnimationLibrary_58aj8")
+
+[node name="House" parent="." unique_id=1945572332 instance=ExtResource("12_2ygvd")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 3.5, 0, -11.5)
+
+[node name="Doghouse" parent="." unique_id=723999351 instance=ExtResource("13_2ygvd")]
+transform = Transform3D(0.49999997, 0, 0.8660253, 0, 1, 0, -0.8660253, 0, 0.49999997, 17.5, 0, 4.5)
+
+[node name="LanternFake" parent="." unique_id=2059110418 instance=ExtResource("12_g3eey")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -12)
+
+[node name="LanternFake2" parent="." unique_id=315989660 instance=ExtResource("12_g3eey")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -6)

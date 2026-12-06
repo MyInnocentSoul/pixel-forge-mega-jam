@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://c03c6xyp21v02"]
 
-[ext_resource type="PackedScene" uid="uid://demt4umiki2a6" path="res://level/level_1.scn" id="2_komg3"]
+[ext_resource type="PackedScene" uid="uid://bquc2iv365cww" path="res://level/temp_test_world.tscn" id="2_komg3"]
 [ext_resource type="PackedScene" uid="uid://dt4g6swjgvh47" path="res://player/player.tscn" id="2_xe2we"]
 
 [node name="GameLevel" type="Node3D" unique_id=1513728385]
 
 [node name="Player" parent="." unique_id=1692323373 instance=ExtResource("2_xe2we")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 7)
 
-[node name="level1" parent="." unique_id=1250074487 instance=ExtResource("2_komg3")]
+[node name="TempTestWorld" parent="." unique_id=852490640 instance=ExtResource("2_komg3")]

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://drd1v1h3fbang"]
+
+[ext_resource type="Texture2D" uid="uid://cfcqlgtint87v" path="res://level/models/doghouse/T_tiled_miaxed_shade_wood_bc.png" id="1_sltpf"]
+
+[resource]
+albedo_texture = ExtResource("1_sltpf")

@@ -2,24 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsewsgejrc3dk"
-path.s3tc="res://.godot/imported/house_log_cabin_4096px.png-2969051528e530628a180a0a1ad6aa5c.s3tc.ctex"
+uid="uid://dyh3okhe2neus"
+path="res://.godot/imported/firewood.jpg-b1dab87a992b6736d7d12fb8e913c5fb.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "5d859083dfbd47f4a51b9702de3dc59b"
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://level/models/house/house_log_cabin_4096px.png"
-dest_files=["res://.godot/imported/house_log_cabin_4096px.png-2969051528e530628a180a0a1ad6aa5c.s3tc.ctex"]
+source_file="res://level/models/house/textures/firewood.jpg"
+dest_files=["res://.godot/imported/firewood.jpg-b1dab87a992b6736d7d12fb8e913c5fb.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -27,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -41,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

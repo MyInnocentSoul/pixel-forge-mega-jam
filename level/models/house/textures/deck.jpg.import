@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg14py381cro1"
-path.s3tc="res://.godot/imported/doghouse_Wood_02.jpg-5686e814877053c261041434ae902cd9.s3tc.ctex"
+uid="uid://cd3p02b0sfbfq"
+path.s3tc="res://.godot/imported/deck.jpg-a42e9f3fbc4e662cbd3446899e3e257f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "cdeb25a4004ee3e6be62cca035954e1e"
-}
 
 [deps]
 
-source_file="res://level/models/doghouse/doghouse_Wood_02.jpg"
-dest_files=["res://.godot/imported/doghouse_Wood_02.jpg-5686e814877053c261041434ae902cd9.s3tc.ctex"]
+source_file="res://level/models/house/textures/deck.jpg"
+dest_files=["res://.godot/imported/deck.jpg-a42e9f3fbc4e662cbd3446899e3e257f.s3tc.ctex"]
 
 [params]
 

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://csqy5ee1vtglx"]
+
+[ext_resource type="PackedScene" uid="uid://c7ssg5awtdjmj" path="res://level/models/Lantern/BM_Outdoor_Lantern_Path_Corrupted.fbx" id="1_j4ap1"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_t4k7m"]
+height = 1.002
+radius = 0.165
+
+[node name="LanternFake" type="StaticBody3D" unique_id=2059110418]
+
+[node name="BM_Outdoor_Lantern_Path_Corrupted" parent="." unique_id=1826402091 instance=ExtResource("1_j4ap1")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2030904375]
+transform = Transform3D(2, 0, 0, 0, -1.9999999, -3.2584134e-07, 0, 3.2584134e-07, -1.9999999, 0, 1.0019999, -1.194477e-07)
+shape = SubResource("CylinderShape3D_t4k7m")

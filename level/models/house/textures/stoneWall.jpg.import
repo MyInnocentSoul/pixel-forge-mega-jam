@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://njkq7b5dt1lm"
-path.s3tc="res://.godot/imported/doghouse_Roofing_06.jpg-8c564f358901ba471d3c43135191ee09.s3tc.ctex"
+uid="uid://h7y0mlhxly1t"
+path.s3tc="res://.godot/imported/stoneWall.jpg-f89d4b2bdff9cf119aa9eb9a22b4c101.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "918c67d6b52fece2b2b37516d74d6036"
-}
 
 [deps]
 
-source_file="res://level/models/doghouse/doghouse_Roofing_06.jpg"
-dest_files=["res://.godot/imported/doghouse_Roofing_06.jpg-8c564f358901ba471d3c43135191ee09.s3tc.ctex"]
+source_file="res://level/models/house/textures/stoneWall.jpg"
+dest_files=["res://.godot/imported/stoneWall.jpg-f89d4b2bdff9cf119aa9eb9a22b4c101.s3tc.ctex"]
 
 [params]
 

@@ -26,6 +26,7 @@ shape = SubResource("CylinderShape3D_kkqe3")
 
 [node name="LightsOnGroup" type="Node3D" parent="." unique_id=848896]
 unique_name_in_owner = true
+visible = false
 
 [node name="LightEmission" type="MeshInstance3D" parent="LightsOnGroup" unique_id=478162998]
 unique_name_in_owner = true

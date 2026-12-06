@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bapxhc8nhkhga"
-path.s3tc="res://.godot/imported/doghouse_Roofing_09.jpg-3ff1a1347ed6fe02b4a18facb14119ca.s3tc.ctex"
+uid="uid://eopv5q35omug"
+path.s3tc="res://.godot/imported/oak.jpg-06836da0c9c4e3ff4130b72b86b3f6a5.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "05cc840cd7693f64cbc1cc95466fbf59"
-}
 
 [deps]
 
-source_file="res://level/models/doghouse/doghouse_Roofing_09.jpg"
-dest_files=["res://.godot/imported/doghouse_Roofing_09.jpg-3ff1a1347ed6fe02b4a18facb14119ca.s3tc.ctex"]
+source_file="res://level/models/house/textures/oak.jpg"
+dest_files=["res://.godot/imported/oak.jpg-06836da0c9c4e3ff4130b72b86b3f6a5.s3tc.ctex"]
 
 [params]
 

@@ -1,16 +1,20 @@
 [gd_scene format=3 uid="uid://fpqjf6cqdcq3"]
 
 [ext_resource type="Script" uid="uid://db3bgdpwdca4n" path="res://event_objects/test_event_npc/test_event_npc.gd" id="1_buuu5"]
+[ext_resource type="Material" uid="uid://cupy306e0ryvi" path="res://level/models/mat_darkness.tres" id="2_3v5fj"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_3v5fj"]
+[sub_resource type="BoxMesh" id="BoxMesh_2qc0o"]
+material = ExtResource("2_3v5fj")
+size = Vector3(1, 2, 1)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2qc0o"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_mqh6l"]
+size = Vector3(1.2, 2, 1.2)
 
-[node name="TestEventSphere" type="StaticBody3D" unique_id=1372538827]
+[node name="NPC" type="StaticBody3D" unique_id=1372538827]
 script = ExtResource("1_buuu5")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1931461452]
-mesh = SubResource("CapsuleMesh_3v5fj")
+[node name="Black" type="MeshInstance3D" parent="." unique_id=896417712]
+mesh = SubResource("BoxMesh_2qc0o")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=138631361]
-shape = SubResource("CapsuleShape3D_2qc0o")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2127219121]
+shape = SubResource("BoxShape3D_mqh6l")

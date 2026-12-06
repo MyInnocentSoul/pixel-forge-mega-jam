@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d2a5q2obwose1"]
+
+[resource]
+disable_ambient_light = true
+disable_fog = true
+disable_specular_occlusion = true
+albedo_color = Color(0.33, 0.12705, 0.059400003, 1)
+metallic_specular = 0.0
