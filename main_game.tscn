@@ -20,6 +20,10 @@
 [ext_resource type="AudioStream" uid="uid://0hndb66t2v3h" path="res://sounds/voice/sfx_voice_deep_01.mp3" id="18_2i4tw"]
 [ext_resource type="AudioStream" uid="uid://vnes4x0n5xip" path="res://sounds/voice/sfx_voice_deep_02.mp3" id="19_euc45"]
 [ext_resource type="AudioStream" uid="uid://bmwhx5lqpgftc" path="res://sounds/voice/sfx_voice_deep_03.mp3" id="20_vn0ol"]
+[ext_resource type="AudioStream" uid="uid://bmb8kqjjvdc8o" path="res://sounds/sfx_forest_noise_loop.ogg" id="21_euc45"]
+[ext_resource type="AudioStream" uid="uid://68bjs4bseqnu" path="res://sounds/sfx_interface_click.ogg" id="22_vn0ol"]
+[ext_resource type="AudioStream" uid="uid://b44thtul0mc85" path="res://sounds/sfx_interface_click_2.ogg" id="23_wt57k"]
+[ext_resource type="AudioStream" uid="uid://jq6sxplg10h0" path="res://sounds/Spooky Ambience.ogg" id="24_pk5u2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o4ny4"]
 shader = ExtResource("2_dugkq")
@@ -57,6 +61,12 @@ streams_count = 3
 stream_0/stream = ExtResource("18_2i4tw")
 stream_1/stream = ExtResource("19_euc45")
 stream_2/stream = ExtResource("20_vn0ol")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pk5u2"]
+playback_mode = 1
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("23_wt57k")
 
 [node name="MainGame" type="Node" unique_id=1706614314]
 process_mode = 3
@@ -169,6 +179,7 @@ custom_minimum_size = Vector2(200, 40)
 custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 size_flags_horizontal = 4
+action_mode = 0
 text = "Sad"
 
 [node name="GaugePanel" type="ProgressBar" parent="UI/Split/RightPart/DialogueMenu/VBoxContainer" unique_id=1409334604]
@@ -309,7 +320,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 action_mode = 0
-text = "Continue"
+text = "PLAY"
 
 [node name="LevelLoader" type="Node" parent="." unique_id=210012122]
 unique_name_in_owner = true
@@ -349,3 +360,27 @@ unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_borgi")
 volume_db = -20.0
 bus = &"Speech"
+
+[node name="AmbientSound" type="AudioStreamPlayer" parent="." unique_id=446639437]
+stream = ExtResource("21_euc45")
+volume_db = -25.0
+autoplay = true
+bus = &"Music"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1658637147]
+unique_name_in_owner = true
+stream = ExtResource("22_vn0ol")
+volume_db = -18.0
+bus = &"SFX"
+
+[node name="ClickSound2" type="AudioStreamPlayer" parent="." unique_id=822321925]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_pk5u2")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="WrongAnswer" type="AudioStreamPlayer" parent="." unique_id=579875108]
+unique_name_in_owner = true
+stream = ExtResource("24_pk5u2")
+volume_db = -25.0
+bus = &"SFX"

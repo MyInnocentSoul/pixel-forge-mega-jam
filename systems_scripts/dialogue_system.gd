@@ -10,6 +10,9 @@ extends Node
 @onready var gauge_panel: ProgressBar = %GaugePanel
 @onready var emotion_button: Button = %EmotionButton
 @onready var dialogue_sound: AudioStreamPlayer = %DialogueSound
+@onready var click_sound: AudioStreamPlayer = %ClickSound
+@onready var click_sound_2: AudioStreamPlayer = %ClickSound2
+@onready var wrong_answer: AudioStreamPlayer = %WrongAnswer
 
 const SILENT_CHARS := " \t\r\n.,!?…:;—–-«»"
 var chars_to_speak : int = 0
@@ -36,6 +39,11 @@ signal end_of_dialogue(key : StringName)
 func dialogue_click() -> void:
 	if (expected_emotion == &""):
 		submit_emotion()
+		click_sound_2.play()
+
+func emotion_button_click() -> void:
+	submit_emotion()
+	click_sound.play()
 
 func submit_emotion() -> void:
 	var _do_next := false
@@ -59,6 +67,7 @@ func submit_emotion() -> void:
 				dialogue_set_line(show_line+1)
 		else:
 			dialogue_set_wrong()
+			wrong_answer.play()
 	
 
 func start_dialogue(id : StringName) -> bool:
@@ -130,8 +139,8 @@ func _ready() -> void:
 	Global.dialogue_system = self
 	dialogue_panel.visible = false
 	end_of_dialogue.connect(Global.event_system.report_fact)
-	dialogue_timer.timeout.connect(submit_emotion)
-	emotion_button.pressed.connect(submit_emotion)
+	dialogue_timer.timeout.connect(emotion_button_click)
+	emotion_button.pressed.connect(emotion_button_click)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

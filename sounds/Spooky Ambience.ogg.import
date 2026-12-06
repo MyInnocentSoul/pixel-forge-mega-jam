@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://jq6sxplg10h0"
+path="res://.godot/imported/Spooky Ambience.ogg-49cc46a3f0f786bb14858e29b35a769a.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/Spooky Ambience.ogg"
+dest_files=["res://.godot/imported/Spooky Ambience.ogg-49cc46a3f0f786bb14858e29b35a769a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
