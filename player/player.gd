@@ -42,13 +42,16 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Pause"):
 		if Global.gamemode == Global.GAMEMODE.WALK:
 			Global.gamemode = Global.GAMEMODE.PAUSE
+			get_viewport().set_input_as_handled()
 		elif Global.gamemode == Global.GAMEMODE.PAUSE:
 			Global.gamemode = Global.GAMEMODE.WALK
+			get_viewport().set_input_as_handled()
 	#клик действия
 	if event.is_action_pressed("action"):
 		if Global.gamemode == Global.GAMEMODE.WALK:
 			if can_interact:
 				raycast_target.interact(self)
+				get_viewport().set_input_as_handled()
 		else:
 			Global.dialogue_system.dialogue_click()
 

@@ -11,11 +11,14 @@
 [ext_resource type="Texture2D" uid="uid://crq2bk06fqhoh" path="res://placeholders/spr_phone_front.png" id="5_mf81u"]
 [ext_resource type="Script" uid="uid://cykkne4v33lhc" path="res://systems_scripts/dialogue_system.gd" id="6_2pltu"]
 [ext_resource type="Script" uid="uid://8qy0ygb8nwmu" path="res://systems_scripts/dialogue_data.gd" id="7_f52ns"]
+[ext_resource type="Script" uid="uid://crnoupaeb07vc" path="res://systems_scripts/pause_menu.gd" id="8_borgi"]
 [ext_resource type="Resource" uid="uid://d2po4vw7dkuqm" path="res://systems_scripts/dialogues/wrong_emotion_replies.tres" id="11_krmtw"]
 [ext_resource type="Resource" uid="uid://d1ehaogt1rgij" path="res://systems_scripts/dialogues/dialogue_shack_1.tres" id="14_qpaub"]
 [ext_resource type="Resource" uid="uid://o7imvtwco6ib" path="res://systems_scripts/dialogues/dialogue_shack_2.tres" id="15_an1vu"]
 [ext_resource type="Resource" uid="uid://bq1qyh0kax6un" path="res://systems_scripts/dialogues/dialogue_shack_3.tres" id="16_an1vu"]
 [ext_resource type="Resource" uid="uid://br7l6m6t4e07f" path="res://systems_scripts/dialogues/dialogue_shack_4.tres" id="17_borgi"]
+[ext_resource type="AudioStream" uid="uid://mae7jb7ttq8n" path="res://sounds/sfx_speech_0.mp3" id="18_umrn2"]
+[ext_resource type="AudioStream" uid="uid://blrqy7xjvms4c" path="res://sounds/sfx_speech_1.mp3" id="19_2i4tw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o4ny4"]
 shader = ExtResource("2_dugkq")
@@ -46,7 +49,15 @@ id = &"test_dialogue_2"
 objective = "Talk to NPC again"
 metadata/_custom_type_script = "uid://bjaplg2o1hjbn"
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_borgi"]
+playback_mode = 1
+random_pitch = 1.0594631
+streams_count = 2
+stream_0/stream = ExtResource("18_umrn2")
+stream_1/stream = ExtResource("19_2i4tw")
+
 [node name="MainGame" type="Node" unique_id=1706614314]
+process_mode = 3
 script = ExtResource("1_1oj5k")
 
 [node name="Postprocessing3D" type="ColorRect" parent="." unique_id=882127499]
@@ -123,16 +134,17 @@ size_flags_horizontal = 3
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Split/RightPart" unique_id=2102177747]
+[node name="DialogueMenu" type="VBoxContainer" parent="UI/Split/RightPart" unique_id=2102177747]
+process_mode = 1
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="DialoguePanel" type="PanelContainer" parent="UI/Split/RightPart/VBoxContainer" unique_id=697198452]
+[node name="DialoguePanel" type="PanelContainer" parent="UI/Split/RightPart/DialogueMenu" unique_id=697198452]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(500, 130)
 layout_mode = 2
 
-[node name="DialogueText" type="RichTextLabel" parent="UI/Split/RightPart/VBoxContainer/DialoguePanel" unique_id=1261266723]
+[node name="DialogueText" type="RichTextLabel" parent="UI/Split/RightPart/DialogueMenu/DialoguePanel" unique_id=1261266723]
 unique_name_in_owner = true
 layout_mode = 2
 text = "This is my text dude"
@@ -142,14 +154,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 visible_characters_behavior = 1
 
-[node name="Spacer" type="Control" parent="UI/Split/RightPart/VBoxContainer" unique_id=1306610345]
+[node name="Spacer" type="Control" parent="UI/Split/RightPart/DialogueMenu" unique_id=1306610345]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Split/RightPart/VBoxContainer" unique_id=1656648470]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Split/RightPart/DialogueMenu" unique_id=1656648470]
 layout_mode = 2
 
-[node name="EmotionButton" type="Button" parent="UI/Split/RightPart/VBoxContainer/VBoxContainer" unique_id=82930346]
+[node name="EmotionButton" type="Button" parent="UI/Split/RightPart/DialogueMenu/VBoxContainer" unique_id=82930346]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 40)
 custom_maximum_size = Vector2(200, -1)
@@ -157,11 +169,145 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Sad"
 
-[node name="GaugePanel" type="ProgressBar" parent="UI/Split/RightPart/VBoxContainer/VBoxContainer" unique_id=1409334604]
+[node name="GaugePanel" type="ProgressBar" parent="UI/Split/RightPart/DialogueMenu/VBoxContainer" unique_id=1409334604]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(500, 40)
 layout_mode = 2
 show_percentage = false
+
+[node name="PauseMenu" type="ColorRect" parent="UI/Split/RightPart" unique_id=698831130]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0, 0, 0, 0.47058824)
+script = ExtResource("8_borgi")
+
+[node name="ColorRect" type="ColorRect" parent="UI/Split/RightPart/PauseMenu" unique_id=1640459165]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -250.0
+offset_right = 200.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Split/RightPart/PauseMenu" unique_id=704466010]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = -234.0
+offset_right = 147.5
+offset_bottom = 234.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="Sensivity" type="MarginContainer" parent="UI/Split/RightPart/PauseMenu/VBoxContainer" unique_id=1133806975]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/Sensivity" unique_id=1496560644]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/Sensivity/VBoxContainer" unique_id=1645429878]
+layout_mode = 2
+text = "Mouse Sensivity"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SensitivitySlider" type="HSlider" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/Sensivity/VBoxContainer" unique_id=198585421]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 50.0
+value = 10.0
+
+[node name="VolumeMaster" type="MarginContainer" parent="UI/Split/RightPart/PauseMenu/VBoxContainer" unique_id=229062786]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeMaster" unique_id=1130774238]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeMaster/VBoxContainer" unique_id=1698740913]
+layout_mode = 2
+text = "Master Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolumeMasterSlider" type="HSlider" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeMaster/VBoxContainer" unique_id=2091461528]
+unique_name_in_owner = true
+layout_mode = 2
+value = 50.0
+
+[node name="VolumeSFX" type="MarginContainer" parent="UI/Split/RightPart/PauseMenu/VBoxContainer" unique_id=352880068]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeSFX" unique_id=1356244732]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeSFX/VBoxContainer" unique_id=1992056068]
+layout_mode = 2
+text = "SFX Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolumeSFXSlider" type="HSlider" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeSFX/VBoxContainer" unique_id=1525665765]
+unique_name_in_owner = true
+layout_mode = 2
+value = 50.0
+
+[node name="VolumeSpeech" type="MarginContainer" parent="UI/Split/RightPart/PauseMenu/VBoxContainer" unique_id=1290026853]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeSpeech" unique_id=1026223149]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeSpeech/VBoxContainer" unique_id=1886182555]
+layout_mode = 2
+text = "Speech Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolumeSpeechSlider" type="HSlider" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeSpeech/VBoxContainer" unique_id=475641169]
+unique_name_in_owner = true
+layout_mode = 2
+value = 50.0
+
+[node name="VolumeMusic" type="MarginContainer" parent="UI/Split/RightPart/PauseMenu/VBoxContainer" unique_id=1228360230]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeMusic" unique_id=1312545015]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeMusic/VBoxContainer" unique_id=1648642285]
+layout_mode = 2
+text = "Music Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolumeMusicSlider" type="HSlider" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/VolumeMusic/VBoxContainer" unique_id=1976253664]
+unique_name_in_owner = true
+layout_mode = 2
+value = 50.0
+
+[node name="Start" type="MarginContainer" parent="UI/Split/RightPart/PauseMenu/VBoxContainer" unique_id=498197163]
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/Start" unique_id=219163400]
+unique_name_in_owner = true
+layout_mode = 2
+action_mode = 0
+text = "Continue"
 
 [node name="LevelLoader" type="Node" parent="." unique_id=210012122]
 unique_name_in_owner = true
@@ -177,16 +323,27 @@ offset_bottom = 23.0
 
 [node name="EventSystem" type="Node" parent="." unique_id=314673399]
 unique_name_in_owner = true
+process_mode = 1
 script = ExtResource("2_yx7mw")
 events = Array[ExtResource("3_story_event")]([SubResource("Resource_l5ukw"), SubResource("Resource_event_test"), SubResource("Resource_4srsv")])
 
 [node name="EventsCheckTimer" type="Timer" parent="EventSystem" unique_id=1532534134]
+unique_name_in_owner = true
 
 [node name="DialogueSystem" type="Node" parent="." unique_id=1667840563]
+unique_name_in_owner = true
+process_mode = 1
 script = ExtResource("6_2pltu")
 wrong_emotion_replies = ExtResource("11_krmtw")
 dialogues = Array[ExtResource("7_f52ns")]([ExtResource("14_qpaub"), ExtResource("15_an1vu"), ExtResource("16_an1vu"), ExtResource("17_borgi")])
-text_speed = 50.0
+text_speed = 30.0
 
 [node name="DialogueTimer" type="Timer" parent="DialogueSystem" unique_id=1005162612]
+unique_name_in_owner = true
 one_shot = true
+
+[node name="DialogueSound" type="AudioStreamPlayer" parent="DialogueSystem" unique_id=1481425258]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_borgi")
+volume_db = -12.0
+bus = &"Speech"

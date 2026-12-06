@@ -8,7 +8,7 @@ var lanterns_enabled : = false
 var toggled : = false
 
 @export var blink_durations: Array[float] = [0.6, 0.15, 0.25, 0.1, 0.3]
-@export var sound_play: AudioStreamPlayer3D
+@export var sound_play: AudioStreamPlayer
 @export var animation_play: AnimationPlayer
 var blink_tween: Tween
 

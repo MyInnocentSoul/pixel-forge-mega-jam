@@ -9,6 +9,10 @@ extends Node
 @onready var dialogue_timer: Timer = $DialogueTimer
 @onready var gauge_panel: ProgressBar = %GaugePanel
 @onready var emotion_button: Button = %EmotionButton
+@onready var dialogue_sound: AudioStreamPlayer = %DialogueSound
+
+const SILENT_CHARS := " \t\r\n.,!?…:;—–-«»"
+var chars_to_speak : int = 0
 
 var current_dialogue_id : StringName = &""
 var current_dialogue_num : int = 0
@@ -106,6 +110,7 @@ func dialogue_set_wrong() -> void:
 
 func dialogue_params_reset() -> void:
 	show_char = 0
+	chars_to_speak = 0
 	dialogue_text.visible_characters = 0
 
 
@@ -135,8 +140,15 @@ func _physics_process(delta: float) -> void:
 	var _current_line := _current_dialogue.lines[show_line]
 	
 	if dialogue_ongonig:
+		var _show_char_was = show_char
 		show_char = clamp( show_char+text_speed*delta, 0, current_text.length() )
 		dialogue_text.visible_characters = floori(show_char)
+		if (show_char > _show_char_was) and (show_char < current_text.length()):
+			if !(current_text[show_char] in SILENT_CHARS):
+				chars_to_speak += 1
+				if (chars_to_speak % 6 == 0):
+					dialogue_sound.play()
+
 		#print(["show_char",show_char,"dialogue_text.visible_characters",dialogue_text.visible_characters,"_current_line",_current_line])
 	else:
 		dialogue_text.visible_characters = 0
