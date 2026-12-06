@@ -39,19 +39,49 @@ shader_parameter/dither_strength = 0.1999999955296
 
 [sub_resource type="Resource" id="Resource_l5ukw"]
 script = ExtResource("3_story_event")
-id = &"test_dialogue_1"
-objective = "Talk to NPC"
+id = &"shack_1"
+objective = "knock-knock"
+metadata/_custom_type_script = "uid://bjaplg2o1hjbn"
+
+[sub_resource type="Resource" id="Resource_lght5"]
+script = ExtResource("3_story_event")
+id = &"lights_on"
+objective = "generator"
+metadata/_custom_type_script = "uid://bjaplg2o1hjbn"
+
+[sub_resource type="Resource" id="Resource_pk5u2"]
+script = ExtResource("3_story_event")
+id = &"shack_2"
+objective = "knock-knock"
 metadata/_custom_type_script = "uid://bjaplg2o1hjbn"
 
 [sub_resource type="Resource" id="Resource_event_test"]
 script = ExtResource("3_story_event")
-id = &"test_touch_ball"
-objective = "Touch the ball"
+id = &"dog_food_picked"
+objective = "Take dog food"
 
 [sub_resource type="Resource" id="Resource_4srsv"]
 script = ExtResource("3_story_event")
-id = &"test_dialogue_2"
-objective = "Talk to NPC again"
+id = &"dog_food_given"
+objective = "Feed the dog"
+metadata/_custom_type_script = "uid://bjaplg2o1hjbn"
+
+[sub_resource type="Resource" id="Resource_lfj8l"]
+script = ExtResource("3_story_event")
+id = &"shack_3"
+objective = "knock-knock"
+metadata/_custom_type_script = "uid://bjaplg2o1hjbn"
+
+[sub_resource type="Resource" id="Resource_ac0cv"]
+script = ExtResource("3_story_event")
+id = &"logs_picked"
+objective = "logs in the shed"
+metadata/_custom_type_script = "uid://bjaplg2o1hjbn"
+
+[sub_resource type="Resource" id="Resource_6krrg"]
+script = ExtResource("3_story_event")
+id = &"shack_4"
+objective = "knock-knock"
 metadata/_custom_type_script = "uid://bjaplg2o1hjbn"
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_borgi"]
@@ -139,6 +169,19 @@ layout_mode = 2
 texture = ExtResource("5_mf81u")
 expand_mode = 3
 stretch_mode = 5
+
+[node name="Goal" type="Label" parent="UI/Split/Phone/PhoneFront" unique_id=533067913]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.09
+anchor_right = 0.06
+anchor_bottom = 0.09
+offset_right = 384.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 24
+text = "Current goal: idk"
 
 [node name="RightPart" type="MarginContainer" parent="UI/Split" unique_id=232028529]
 layout_mode = 2
@@ -328,19 +371,11 @@ text = "PLAY"
 unique_name_in_owner = true
 process_mode = 1
 
-[node name="MenuGUIs" type="CanvasLayer" parent="." unique_id=119995911]
-process_mode = 3
-
-[node name="DebugLabel" type="Label" parent="MenuGUIs" unique_id=1325689887]
-unique_name_in_owner = true
-offset_right = 40.0
-offset_bottom = 23.0
-
 [node name="EventSystem" type="Node" parent="." unique_id=314673399]
 unique_name_in_owner = true
 process_mode = 1
 script = ExtResource("2_yx7mw")
-events = Array[ExtResource("3_story_event")]([SubResource("Resource_l5ukw"), SubResource("Resource_event_test"), SubResource("Resource_4srsv")])
+events = Array[ExtResource("3_story_event")]([SubResource("Resource_l5ukw"), SubResource("Resource_lght5"), SubResource("Resource_pk5u2"), SubResource("Resource_event_test"), SubResource("Resource_4srsv"), SubResource("Resource_lfj8l"), SubResource("Resource_ac0cv"), SubResource("Resource_6krrg")])
 
 [node name="EventsCheckTimer" type="Timer" parent="EventSystem" unique_id=1532534134]
 unique_name_in_owner = true

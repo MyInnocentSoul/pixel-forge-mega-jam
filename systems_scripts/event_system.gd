@@ -5,7 +5,7 @@ var event_current : int = 0
 var facts_done: Dictionary[StringName, bool] = {}
 
 @onready var timer: Timer = $EventsCheckTimer
-@onready var debug_label: Label = %DebugLabel
+@onready var goal: Label = %Goal
 
 @export var events: Array[StoryEvent] = []
 
@@ -41,11 +41,10 @@ func check_current_step() -> void:
 
 	checking = false
 	
-	debug_label.text = "event_current: "+str(event_current)
 	if event_current < events.size():
-		debug_label.text += "\nobjective: "+events[event_current].objective
+		goal.text = "to do: "+events[event_current].objective
 	else:
-		debug_label.text += "\nobjective: no objectives left"
+		goal.text = "to do: no objectives left"
 
 func _ready() -> void:
 	Global.event_system = self
