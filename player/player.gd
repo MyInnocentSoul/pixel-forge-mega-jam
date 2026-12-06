@@ -8,6 +8,8 @@ extends CharacterBody3D
 @onready var player_bob: MeshInstance3D = %PlayerBob
 @onready var dog_food_hold: Node3D = %DogFoodHold
 @onready var logs_hold: Node3D = %LogsHold
+@onready var eyes: Node3D = %Eyes
+@onready var step_sound_player: AudioStreamPlayer = %StepSoundPlayer
 
 @export var SPEED : float = 5.0
 @export var JUMP_VELOCITY : float = 4.5
@@ -15,6 +17,14 @@ extends CharacterBody3D
 @export var AIM_X := 0.70
 const move_lerp : float = 10
 
+@export var head_bob_lerp : float = 10
+@export var head_bob_speed : float = 14.0
+@export var head_bob_intencity_x : float = 0.1
+@export var head_bob_intencity_y : float = 0.1
+var head_bob_vector : Vector2 = Vector2.ZERO
+var head_bob_ind : float = 0.0
+var head_bob_noise := FastNoiseLite.new()
+var head_bob_dir : int = 1
 
 var speed_current : float = 0.0
 var direction : Vector3 = Vector3.ZERO
@@ -27,6 +37,7 @@ func _ready() -> void:
 	_update_camera_framing()
 	dog_food_hold.visible = false
 	logs_hold.visible = false
+	head_bob_noise.frequency = 0.06
 
 
 #input до интерфейса, unhandled_input после интерфейса
@@ -37,7 +48,7 @@ func _input(event: InputEvent) -> void:
 			var _mouse_sens = Global.mouse_sens * -0.005
 			rotate_y(event.relative.x * _mouse_sens)
 			head.rotate_x(event.relative.y * _mouse_sens)
-			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-80),deg_to_rad(80))
+			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-35),deg_to_rad(40))
 	#сделать кнопку паузы, чтобы поймать/вернуть курсор
 	if event.is_action_pressed("Pause"):
 		if Global.gamemode == Global.GAMEMODE.WALK:
@@ -73,9 +84,10 @@ func _physics_process(delta: float) -> void:
 	var _check_direction = (transform.basis * Vector3(_input_dir.x, 0, _input_dir.y)).normalized()
 	if (_check_direction.length() > 0.0):
 		direction = _check_direction
+	var _tries_to_walk = (_input_dir.length() > 0)
 
 	#чек скорости
-	if (_input_dir.length() > 0):
+	if _tries_to_walk:
 		speed_current = lerp(speed_current,SPEED,move_lerp*delta)
 	else:
 		speed_current = lerp(speed_current,0.0,move_lerp*delta*2)
@@ -85,6 +97,28 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = 0
 		velocity.z = 0
+
+	#шаги
+	if _tries_to_walk:
+		head_bob_ind += head_bob_speed * delta
+	else:
+		head_bob_ind = 0.0
+	var _strength_noise := head_bob_noise.get_noise_1d(head_bob_ind)
+	var _timing_noise := head_bob_noise.get_noise_1d(head_bob_ind + 100.0)
+	var _strength := 1.0 + _strength_noise * 0.5
+	var _phase := head_bob_ind + _timing_noise * 0.2
+	head_bob_vector.x = sin(_phase*0.5+0.5) * _strength
+	var _head_bob_y_was = head_bob_vector.y
+	head_bob_vector.y = sin(_phase) * _strength
+	if _tries_to_walk:
+		eyes.position.y = lerp(eyes.position.y, head_bob_vector.y*head_bob_intencity_y, delta*head_bob_lerp)
+		eyes.position.x = lerp(eyes.position.x, head_bob_vector.x*head_bob_intencity_x, delta*head_bob_lerp)
+		if (head_bob_dir < 0) and (head_bob_vector.y > _head_bob_y_was) and (_head_bob_y_was < 0):
+			step_sound_player.play()
+	else:
+		eyes.position.y = lerp(eyes.position.y, 0.0, delta*head_bob_lerp)
+		eyes.position.x = lerp(eyes.position.x, 0.0, delta*head_bob_lerp)
+	head_bob_dir = sign(head_bob_vector.y - _head_bob_y_was)
 
 	#реальное движение
 	move_and_slide()
