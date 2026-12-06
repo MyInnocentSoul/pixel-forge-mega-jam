@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bepuoesnlikr4"
-path.s3tc="res://.godot/imported/gen_genrater_lambert2_BaseColor.jpg-c7f0c4df204366cf38f229de91219e3d.s3tc.ctex"
+uid="uid://5tp1y1tb1bx4"
+path.s3tc="res://.godot/imported/BM_Outdoor_Lantern_Path_Corrupted_1.png-4f72d9abb1cae39685bcb3b2509c8a94.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "acb3de0fc3da52cc80dacfee8c33cde0"
+"md5": "d9e02a98acea582d14a1b7e0b256617e"
 }
 
 [deps]
 
-source_file="res://level/texture/gen/gen_genrater_lambert2_BaseColor.jpg"
-dest_files=["res://.godot/imported/gen_genrater_lambert2_BaseColor.jpg-c7f0c4df204366cf38f229de91219e3d.s3tc.ctex"]
+source_file="res://level/models/Lantern/BM_Outdoor_Lantern_Path_Corrupted_1.png"
+dest_files=["res://.godot/imported/BM_Outdoor_Lantern_Path_Corrupted_1.png-4f72d9abb1cae39685bcb3b2509c8a94.s3tc.ctex"]
 
 [params]
 

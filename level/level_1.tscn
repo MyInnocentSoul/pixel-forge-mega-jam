@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://74kcw7cw5op"]
 
 [ext_resource type="PackedScene" uid="uid://covrubghggdqo" path="res://level/models/doghouse/doghouse.glb" id="1_27bay"]
-[ext_resource type="PackedScene" uid="uid://c7ssg5awtdjmj" path="res://level/models/BM_Outdoor_Lantern_Path_Corrupted.fbx" id="2_sof0w"]
+[ext_resource type="PackedScene" uid="uid://c7ssg5awtdjmj" path="res://level/models/Lantern/BM_Outdoor_Lantern_Path_Corrupted.fbx" id="2_sof0w"]
 [ext_resource type="PackedScene" uid="uid://ba6103b68b84c" path="res://level/models/ground/ground.glb" id="3_ggavl"]
-[ext_resource type="PackedScene" uid="uid://bd8cy4ovdrbgu" path="res://level/texture/gen/gen.glb" id="4_ubhxj"]
+[ext_resource type="PackedScene" path="res://level/texture/gen/gen.glb" id="4_ubhxj"]
 [ext_resource type="PackedScene" uid="uid://fpqjf6cqdcq3" path="res://event_objects/test_event_npc/test_event_npc.tscn" id="5_65or1"]
 [ext_resource type="PackedScene" uid="uid://buvhgefs4byc4" path="res://event_objects/test_event_sphere/test_event_sphere.tscn" id="6_lhbbi"]
 [ext_resource type="Environment" uid="uid://imich1t740jf" path="res://level/new_environment.tres" id="7_gjkv5"]

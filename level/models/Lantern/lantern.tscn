@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxpreblh4pdmv"]
 
-[ext_resource type="PackedScene" uid="uid://c7ssg5awtdjmj" path="res://level/models/BM_Outdoor_Lantern_Path_Corrupted.fbx" id="1_kkqe3"]
+[ext_resource type="PackedScene" uid="uid://c7ssg5awtdjmj" path="res://level/models/Lantern/BM_Outdoor_Lantern_Path_Corrupted.fbx" id="1_kkqe3"]
 [ext_resource type="Material" uid="uid://cmxr21saf6ajq" path="res://level/models/Lantern/lantern_emissive_mat.tres" id="2_fy3mt"]
 [ext_resource type="Texture2D" uid="uid://b3e8obxxcpblq" path="res://level/models/Lantern/lantern_circle.png" id="3_m1thn"]
 
