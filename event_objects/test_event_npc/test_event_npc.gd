@@ -2,6 +2,8 @@ extends StaticBody3D
 
 @export var fact_id : StringName = &"test"
 
+@onready var knock_sound_player: AudioStreamPlayer3D = $KnockSoundPlayer
+
 # Called when the node enters the scene tree for the first time.
 func interact(player : Player) -> void:
 	if !Global.event_system.has_fact(&"shack_1"):
@@ -12,3 +14,4 @@ func interact(player : Player) -> void:
 		Global.dialogue_system.start_dialogue(&"shack_3")
 	elif !Global.event_system.has_fact(&"shack_4") and Global.event_system.has_fact(&"logs_picked"):
 		Global.dialogue_system.start_dialogue(&"shack_4")
+	knock_sound_player.play()

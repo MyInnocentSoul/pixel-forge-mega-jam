@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://drc08qmx6ydid"]
+
+[ext_resource type="PackedScene" uid="uid://dchs36tql84yb" path="res://level/models/fence/fence.glb" id="1_68b5s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o4ny4"]
+size = Vector3(2, 1, 0.1)
+
+[node name="Fence" type="StaticBody3D" unique_id=252678962]
+
+[node name="Asset_Master" parent="." unique_id=1056154842 instance=ExtResource("1_68b5s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=43104789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_o4ny4")

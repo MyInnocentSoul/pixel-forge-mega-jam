@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://db3bgdpwdca4n" path="res://event_objects/test_event_npc/test_event_npc.gd" id="1_buuu5"]
 [ext_resource type="Material" uid="uid://cupy306e0ryvi" path="res://level/models/mat_darkness.tres" id="2_3v5fj"]
+[ext_resource type="AudioStream" uid="uid://b1lp0sm3osbk2" path="res://sounds/sfx_knock.ogg" id="3_2qc0o"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_2qc0o"]
 material = ExtResource("2_3v5fj")
@@ -9,6 +10,11 @@ size = Vector3(1, 2, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mqh6l"]
 size = Vector3(1.2, 2, 1.2)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_o4ny4"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("3_2qc0o")
 
 [node name="NPC" type="StaticBody3D" unique_id=1372538827]
 script = ExtResource("1_buuu5")
@@ -18,3 +24,8 @@ mesh = SubResource("BoxMesh_2qc0o")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2127219121]
 shape = SubResource("BoxShape3D_mqh6l")
+
+[node name="KnockSoundPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1003899468]
+stream = SubResource("AudioStreamRandomizer_o4ny4")
+volume_db = -15.0
+bus = &"SFX"

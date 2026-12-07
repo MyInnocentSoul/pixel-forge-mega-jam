@@ -6,6 +6,6 @@
 [node name="GameLevel" type="Node3D" unique_id=1513728385]
 
 [node name="Player" parent="." unique_id=1692323373 instance=ExtResource("2_xe2we")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, -4.5, 15)
 
 [node name="TempTestWorld" parent="." unique_id=852490640 instance=ExtResource("2_komg3")]

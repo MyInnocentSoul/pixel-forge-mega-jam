@@ -27,8 +27,8 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o4ny4"]
 shader = ExtResource("2_dugkq")
-shader_parameter/virtual_height = 270.0
-shader_parameter/dither_strength = 0.10000000475
+shader_parameter/virtual_height = 300.0
+shader_parameter/dither_strength = 0.26400001254
 shader_parameter/color_levels = 20
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aomqu"]

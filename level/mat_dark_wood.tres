@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://befmnqicy5jgx"]
+
+[ext_resource type="Texture2D" uid="uid://c55hup664ngbs" path="res://level/Wood_22-512x512.png" id="1_c8osd"]
+
+[resource]
+albedo_texture = ExtResource("1_c8osd")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true

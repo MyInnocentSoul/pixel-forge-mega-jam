@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvtbpb807elj1"
-path.s3tc="res://.godot/imported/ground_ground.png-8e88ca829890a90247d2468a995c2c5b.s3tc.ctex"
+uid="uid://du8x6rbofqv8e"
+path.s3tc="res://.godot/imported/Blood_Moon.png-ef73dbd4590679591f19492b12c01fdb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "e3ed1369c633dff14937c3190659f68a"
-}
 
 [deps]
 
-source_file="res://level/models/ground/ground_ground.png"
-dest_files=["res://.godot/imported/ground_ground.png-8e88ca829890a90247d2468a995c2c5b.s3tc.ctex"]
+source_file="res://level/Blood_Moon.png"
+dest_files=["res://.godot/imported/Blood_Moon.png-ef73dbd4590679591f19492b12c01fdb.s3tc.ctex"]
 
 [params]
 
