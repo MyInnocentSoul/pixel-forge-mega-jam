@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c4iwk7u8twwfk"]
+
+[ext_resource type="PackedScene" uid="uid://1dl8fxmb0ajd" path="res://level/models/forest/trees_more/Pine_1.fbx" id="1_y1s82"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o4ny4"]
+height = 5.0
+
+[node name="TreeCollision" type="StaticBody3D" unique_id=2051152697]
+
+[node name="Pine_1" parent="." unique_id=856680169 instance=ExtResource("1_y1s82")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1242154243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("CapsuleShape3D_o4ny4")

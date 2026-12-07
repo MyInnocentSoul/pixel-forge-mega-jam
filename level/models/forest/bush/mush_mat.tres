@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cptw2boqfsce1"]
+
+[ext_resource type="Texture2D" uid="uid://dwy4koajfx3t7" path="res://level/models/forest/bush/psx_plant_bush_01_psx_bush_foliage_128.png" id="1_gtbw3"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+shading_mode = 2
+albedo_texture = ExtResource("1_gtbw3")
+metallic_specular = 0.0
+disable_receive_shadows = true

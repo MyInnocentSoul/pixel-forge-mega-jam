@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d1p5jh3efhloe"]
+
+[ext_resource type="Texture2D" uid="uid://cvyga4k8bc7le" path="res://level/models/forest/trees_more/PineBranch.png" id="1_mqsve"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.4
+alpha_antialiasing_mode = 0
+cull_mode = 2
+shading_mode = 2
+diffuse_mode = 1
+specular_mode = 2
+albedo_texture = ExtResource("1_mqsve")
+metallic_specular = 0.0
+texture_filter = 2

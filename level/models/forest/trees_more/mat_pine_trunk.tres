@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dfc1v1nxw4150"]
+
+[ext_resource type="Texture2D" uid="uid://dypsbo8ood2e4" path="res://level/models/forest/trees_more/Pine.png" id="1_7gcln"]
+
+[resource]
+shading_mode = 2
+diffuse_mode = 1
+specular_mode = 2
+albedo_texture = ExtResource("1_7gcln")
+metallic_specular = 0.0
+texture_filter = 2

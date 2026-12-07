@@ -40,6 +40,7 @@ func _ready() -> void:
 	dog_food_hold.visible = false
 	logs_hold.visible = false
 	head_bob_noise.frequency = 0.06
+	floor_max_angle = deg_to_rad(55.0)
 
 
 #input до интерфейса, unhandled_input после интерфейса

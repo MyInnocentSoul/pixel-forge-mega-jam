@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bub2su6kquaax"]
+
+[ext_resource type="Texture2D" uid="uid://durrn2y051hcl" path="res://level/models/forest/grass/psx_plant_grass_01_psx_grass_01_128.png" id="1_7o2gy"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+shading_mode = 2
+albedo_texture = ExtResource("1_7o2gy")
+metallic_specular = 0.0
+disable_receive_shadows = true
