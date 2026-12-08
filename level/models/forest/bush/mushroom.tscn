@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ckrx14nsi0xg1"]
+
+[ext_resource type="PackedScene" uid="uid://bbuk8fv5o0aoi" path="res://level/models/forest/bush/psx_plant_mushrooms_01.glb" id="1_hdfvn"]
+
+[node name="Mushroom" type="Node3D" unique_id=1279221590]
+
+[node name="psx_plant_mushrooms_012" parent="." unique_id=553556213 instance=ExtResource("1_hdfvn")]

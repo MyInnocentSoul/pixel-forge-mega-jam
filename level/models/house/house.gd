@@ -32,7 +32,7 @@ func _switch_to_cutscene_camera() -> void:
 
 
 func _on_dialogue_ended(dialogue_id: StringName) -> void:
-	if dialogue_id != &"shack_1" or _door_open_started:
+	if dialogue_id != &"shack_4" or _door_open_started:
 		return
 
 	_door_open_started = true

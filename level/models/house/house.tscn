@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://cupy306e0ryvi" path="res://level/models/mat_darkness.tres" id="3_3hrxm"]
 [ext_resource type="PackedScene" uid="uid://tn8ya1jr05mh" path="res://level/models/house/door.tscn" id="4_sur16"]
 [ext_resource type="PackedScene" uid="uid://bt63k62vc2g5i" path="res://level/models/NPC/Boy/boy_next_door.tscn" id="5_4em7n"]
+[ext_resource type="AudioStream" uid="uid://wji6weblrvf2" path="res://sounds/sfx_roar.mp3" id="7_5uwvr"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_o4ny4"]
 bottom_radius = 1.0
@@ -36,10 +37,58 @@ tracks/1/path = NodePath("CutsceneCamera:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.76666665, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.99, 1.3333334, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 1.9, 5.07), Vector3(0, 1.71, 4.92), Vector3(0, 2.12, 3.66)]
+"values": [Vector3(0, 1.9, 5.07), Vector3(0, 1.674, 4.959), Vector3(0, 1.71, 4.92), Vector3(-0.15, 2.12, 2.995)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BoyNextDoor:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.93333334, 1.3000001, 1.4666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.1, -0.02, 2.8), Vector3(-0.1, 0.2, 3.0000002), Vector3(-0.035, 0.12, 3), Vector3(-0.065, 0.12, 2.945), Vector3(-0.065, 0.12, 2.53)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BoyNextDoor:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CutsceneCamera:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.43333334, 0.8666667, 1.3, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -0.034906585), Vector3(0.05235988, 0, -0.02617994), Vector3(0.017453292, -0.02617994, 0.06981317), Vector3(0.02094395, -0.013962634, 0.17453292)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EndSound:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_4em7n"]
@@ -67,6 +116,42 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(0, 1.9000001, 4.7999997)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BoyNextDoor:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.1, 0.2, 3.0000002)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CutsceneCamera:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EndSound:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_psypg"]
@@ -125,7 +210,7 @@ shape = SubResource("ConcavePolygonShape3D_0ec8k")
 material_override = ExtResource("3_3hrxm")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=1382682545]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 2.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 2.9)
 size = Vector3(1, 0.5, 1)
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=1017402457]
@@ -137,7 +222,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.5, 2.9)
 size = Vector3(0.5, 2, 1)
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=1403933207]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.6000001)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.2)
 size = Vector3(1, 2, 1)
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=1458520998]
@@ -155,5 +240,10 @@ transform = Transform3D(1.4, 0, 0, 0, 1.3946726, -0.122018, 0, 0.122018, 1.39467
 
 [node name="CutsceneCamera" type="Camera3D" parent="." unique_id=917476262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9000001, 4.7999997)
+
+[node name="EndSound" type="AudioStreamPlayer" parent="." unique_id=1753654566]
+stream = ExtResource("7_5uwvr")
+volume_db = -20.0
+bus = &"SFX"
 
 [editable path="cabin"]

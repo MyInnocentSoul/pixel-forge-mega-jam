@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cptw2boqfsce1"]
 
-[ext_resource type="Texture2D" uid="uid://dwy4koajfx3t7" path="res://level/models/forest/bush/psx_plant_bush_01_psx_bush_foliage_128.png" id="1_gtbw3"]
+[ext_resource type="Texture2D" uid="uid://csnrpvqw8ec1i" path="res://level/models/forest/bush/psx_plant_mushrooms_01_psx_mushroom_atlas_128.png" id="1_gtbw3"]
 
 [resource]
 transparency = 2
