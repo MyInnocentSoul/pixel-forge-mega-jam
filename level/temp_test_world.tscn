@@ -81,6 +81,9 @@ top_radius = 1.0
 bottom_radius = 3.0
 height = 1.0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_5svnr"]
+size = Vector3(4.5756226, 5.601776, 3.347107)
+
 [sub_resource type="BoxMesh" id="BoxMesh_58aj8"]
 size = Vector3(3, 3.6710205, 4.4644775)
 
@@ -313,6 +316,12 @@ transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, -6.7085195, 1.4161054, 
 
 [node name="Stall" parent="." unique_id=1907899225 instance=ExtResource("16_weh3b")]
 transform = Transform3D(1.4999888, 2.9802322e-08, -0.0057899207, -2.5331974e-07, 1.4999999, -1.8067658e-07, 0.0057899207, -1.6763806e-08, 1.4999882, 24.196827, -5.3480816, -16.172188)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Stall" unique_id=1187681164]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stall/StaticBody3D" unique_id=125944579]
+transform = Transform3D(0.9999999, -1.3724785e-12, 2.759043e-07, 2.414735e-14, 1, -7.2617468e-12, 0, -4.28102e-13, 1, 0.43719864, 0.42228055, 0.3497095)
+shape = SubResource("BoxShape3D_5svnr")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=837556924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, -2.7097778, -15.685242)

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bbv5kj6oxy6h4"
-path="res://.godot/imported/COW.glb-9b8f33f2c96565a7e6bc44d8d072feb2.scn"
+uid="uid://dc8gr470sqqt4"
+path="res://.godot/imported/Cow.glb-748d1bb449b50bd4df1f7cd9ca8b53f6.scn"
 
 [deps]
 
-source_file="res://level/models/NPC/Cow/COW.glb"
-dest_files=["res://.godot/imported/COW.glb-9b8f33f2c96565a7e6bc44d8d072feb2.scn"]
+source_file="res://level/models/NPC/Cow/Cow.glb"
+dest_files=["res://.godot/imported/Cow.glb-748d1bb449b50bd4df1f7cd9ca8b53f6.scn"]
 
 [params]
 

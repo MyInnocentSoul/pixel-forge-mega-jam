@@ -2,6 +2,70 @@
 
 [ext_resource type="PackedScene" uid="uid://bquc2iv365cww" path="res://level/temp_test_world.tscn" id="2_komg3"]
 [ext_resource type="PackedScene" uid="uid://dt4g6swjgvh47" path="res://player/player.tscn" id="2_xe2we"]
+[ext_resource type="PackedScene" uid="uid://dc8gr470sqqt4" path="res://level/models/NPC/Cow/Cow.glb" id="3_komg3"]
+[ext_resource type="PackedScene" uid="uid://djtxi1qlbt545" path="res://level/models/fish/Salmon Fish.glb" id="5_rkxjk"]
+
+[sub_resource type="Animation" id="Animation_ymwx8"]
+resource_name = "Fish1"
+length = 20.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3416667, 0.64166665, 0.84166664, 1.1333334, 1.4666668, 1.8, 2.1, 2.375, 2.7083335, 3.0083332, 3.2083333, 3.5, 3.8333335, 4.133333, 4.3333335, 4.6416664, 4.975, 5.2749996, 5.475, 5.7666664, 6.1, 6.3999996, 6.6, 6.8, 7.1333337, 7.4333334, 7.6333337, 7.9416666, 8.275, 8.575, 8.775, 9.066667, 9.4, 9.7, 9.9, 10.2, 10.541666, 10.841666, 11.041666, 11.333333, 11.666666, 12, 12.299999, 12.575, 12.908333, 13.208333, 13.408333, 13.7, 14.033333, 14.333333, 14.533333, 14.841666, 15.174999, 15.474999, 15.674999, 15.966666, 16.3, 16.599998, 16.8, 17, 17.333332, 17.633333, 17.833332, 18.141666, 18.474998, 18.775, 18.974998, 19.266666, 19.599998, 19.9, 20.099998),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73), Vector3(23.958578, 19.56718, 38.730434), Vector3(23.959, 25, 38.73)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_4sx37"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(23.958578, 19.56718, 38.730434)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.053155255, -0.7699699, 0.12436563)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rkxjk"]
+_data = {
+&"Fish1": SubResource("Animation_ymwx8"),
+&"RESET": SubResource("Animation_4sx37")
+}
 
 [node name="GameLevel" type="Node3D" unique_id=1513728385]
 
@@ -10,3 +74,48 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, -4.5, 15)
 
 [node name="TempTestWorld" parent="." unique_id=852490640 instance=ExtResource("2_komg3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007047653, 0.03012371, -0.014226913)
+
+[node name="Cow" parent="." unique_id=1367764774 instance=ExtResource("3_komg3")]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 23.579655, -4.822948, -17.20919)
+
+[node name="LookAtModifier3D" type="LookAtModifier3D" parent="Cow/Cow_Rig/Skeleton3D" parent_id_path=PackedInt32Array(1367764774, 531214439) index="1" unique_id=1707049648]
+target_node = NodePath("../../../../Player")
+bone_name = "DEF-spine.018"
+bone = 30
+
+[node name="Cow2" parent="." unique_id=554540399 instance=ExtResource("3_komg3")]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 23.6973, -4.9169846, -15.577536)
+
+[node name="LookAtModifier3D" type="LookAtModifier3D" parent="Cow2/Cow_Rig/Skeleton3D" parent_id_path=PackedInt32Array(554540399, 531214439) index="1" unique_id=1541881579]
+target_node = NodePath("../../../../Player")
+bone_name = "DEF-spine.018"
+bone = 30
+
+[node name="Cow3" parent="." unique_id=626367675 instance=ExtResource("3_komg3")]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 23.756296, -4.857322, -14.270587)
+
+[node name="LookAtModifier3D" type="LookAtModifier3D" parent="Cow3/Cow_Rig/Skeleton3D" parent_id_path=PackedInt32Array(626367675, 531214439) index="1" unique_id=1722341762]
+target_node = NodePath("../../../../Player")
+bone_name = "DEF-spine.018"
+bone = 30
+
+[node name="Salmon Fish" type="Node3D" parent="." unique_id=2078111473]
+
+[node name="Salmon Fish" parent="Salmon Fish" unique_id=890650020 instance=ExtResource("5_rkxjk")]
+transform = Transform3D(5.662391, -1.0060403, -5.5610433, 0.99096054, 7.927, -0.42504182, 5.56375, -0.3880027, 5.735341, 23.958578, 19.56718, 38.730434)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Salmon Fish/Salmon Fish" unique_id=1541426818]
+libraries/ = SubResource("AnimationLibrary_rkxjk")
+
+[node name="Salmon Fish2" parent="Salmon Fish" unique_id=1048309585 instance=ExtResource("5_rkxjk")]
+transform = Transform3D(3.588387, -0.025174774, 7.150024, 2.2857113, 7.5842037, -1.1204282, -6.7748795, 2.545428, 3.4090753, 8.0116005, 19.5, -11.393291)
+
+[node name="Salmon Fish3" parent="Salmon Fish" unique_id=764749028 instance=ExtResource("5_rkxjk")]
+transform = Transform3D(-7.572007, 2.5697865, -0.24677782, 2.5684228, 7.576027, 0.08370696, 0.2605881, 0, -7.9957557, -29.541534, 21.433628, 21.80227)
+
+[node name="Salmon Fish4" parent="Salmon Fish" unique_id=493993180 instance=ExtResource("5_rkxjk")]
+transform = Transform3D(-1.1290674, -0.91201925, 7.867238, 3.0722408, 7.2740808, 1.2841697, -7.2997637, 3.202495, -0.6763729, -16.296282, 25.973328, -11.393291)
+
+[editable path="Cow"]
+[editable path="Cow2"]
+[editable path="Cow3"]
