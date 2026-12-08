@@ -1,17 +1,55 @@
 [gd_scene format=3 uid="uid://cuo1bwj60ccvx"]
 
-[ext_resource type="Script" uid="uid://tt32hdltncwo" path="res://face_controller.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://c8yke7ygdbp88" path="res://aseprite_layers/aseprite_neck.png" id="2_neck"]
-[ext_resource type="Texture2D" uid="uid://dlorf06uenvdg" path="res://aseprite_layers/aseprite_mouth.png" id="3_mouth"]
-[ext_resource type="Texture2D" uid="uid://boulp5ralk1sg" path="res://aseprite_layers/aseprite_eyes.png" id="4_eyes"]
-[ext_resource type="Texture2D" uid="uid://cyrtmmwjsiwke" path="res://aseprite_layers/aseprite_jaw.png" id="5_jaw"]
-[ext_resource type="Texture2D" uid="uid://dy80avl7e0uyf" path="res://aseprite_layers/aseprite_face.png" id="6_face"]
-[ext_resource type="Texture2D" uid="uid://djkb6l44jkqlr" path="res://aseprite_layers/aseprite_brows_back.png" id="7_brows_back"]
-[ext_resource type="Texture2D" uid="uid://cpq16rtbbupht" path="res://aseprite_layers/aseprite_brows.png" id="8_brows"]
+[ext_resource type="Script" uid="uid://tt32hdltncwo" path="res://face/face_controller.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c8yke7ygdbp88" path="res://face/aseprite_layers/aseprite_neck.png" id="2_neck"]
+[ext_resource type="Texture2D" uid="uid://dlorf06uenvdg" path="res://face/aseprite_layers/aseprite_mouth.png" id="3_mouth"]
+[ext_resource type="Texture2D" uid="uid://boulp5ralk1sg" path="res://face/aseprite_layers/aseprite_eyes.png" id="4_eyes"]
+[ext_resource type="Texture2D" uid="uid://cyrtmmwjsiwke" path="res://face/aseprite_layers/aseprite_jaw.png" id="5_jaw"]
+[ext_resource type="Texture2D" uid="uid://dy80avl7e0uyf" path="res://face/aseprite_layers/aseprite_face.png" id="6_face"]
+[ext_resource type="Texture2D" uid="uid://djkb6l44jkqlr" path="res://face/aseprite_layers/aseprite_brows_back.png" id="7_brows_back"]
+[ext_resource type="Texture2D" uid="uid://cpq16rtbbupht" path="res://face/aseprite_layers/aseprite_brows.png" id="8_brows"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_lower_lip"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_upper_lip"]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_lower_lip"]
+[sub_resource type="Animation" id="Animation_1m540"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Eyes:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fbgjq"]
+resource_name = "eyes"
+length = 20.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Eyes:offset")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666667, 2.8333333, 3.8333333, 4.7, 5.5333333, 6.366667, 8.333333, 9.2, 10.666667, 11.766666, 13.866667, 16.566668, 18.366667, 19.466667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(3.02, 3.535), Vector2(3.02, 3.535), Vector2(0, 0), Vector2(0, 0), Vector2(2.31, -0.945), Vector2(2.31, -0.945), Vector2(0.695, 2.49), Vector2(0, 0), Vector2(0, 0), Vector2(-1.805, 2.485), Vector2(-2.89, 0.96), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fsx6e"]
+_data = {
+&"RESET": SubResource("Animation_1m540"),
+&"eyes": SubResource("Animation_fbgjq")
+}
 
 [node name="Face" type="Node2D" unique_id=51450473]
 script = ExtResource("1_script")
@@ -52,3 +90,6 @@ mesh = SubResource("ArrayMesh_lower_lip")
 
 [node name="UpperLipMesh" type="MeshInstance2D" parent="." unique_id=674352114]
 mesh = SubResource("ArrayMesh_upper_lip")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1087203681]
+libraries/ = SubResource("AnimationLibrary_fsx6e")

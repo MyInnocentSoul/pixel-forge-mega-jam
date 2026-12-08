@@ -20,6 +20,7 @@ stream_0/stream = ExtResource("3_2qc0o")
 script = ExtResource("1_buuu5")
 
 [node name="Black" type="MeshInstance3D" parent="." unique_id=896417712]
+visible = false
 mesh = SubResource("BoxMesh_2qc0o")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2127219121]

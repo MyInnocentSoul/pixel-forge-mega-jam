@@ -47,9 +47,9 @@ var _lower_lip_data: Dictionary = {}
 
 
 func _ready() -> void:
-	scale = Vector2(1.45, 1.45)
+	#scale = Vector2(1.8, 1.8)
 	get_viewport().size_changed.connect(_center_face)
-	_center_face()
+	#_center_face()
 	_upper_lip_data = _build_lip_mesh(upper_lip_mesh, UPPER_LIP_TEXTURE, LIP_GRID_TOP, LIP_GRID_BOTTOM)
 	_lower_lip_data = _build_lip_mesh(lower_lip_mesh, LOWER_LIP_TEXTURE, LOWER_LIP_GRID_TOP, LOWER_LIP_GRID_BOTTOM)
 	_apply_offsets()
