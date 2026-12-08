@@ -9,3 +9,4 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, -4.5, 15)
 
 [node name="TempTestWorld" parent="." unique_id=852490640 instance=ExtResource("2_komg3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007047653, 0.03012371, -0.014226913)

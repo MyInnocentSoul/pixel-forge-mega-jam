@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqlxefyog2is1"
-path.s3tc="res://.godot/imported/Cow_T_Cow_B.png-a8436d99423c760129b44bbdd0132959.s3tc.ctex"
+uid="uid://dpyw0cj6070ee"
+path.s3tc="res://.godot/imported/COW_T_Cow_B.png-75153eda7a2b6b1d07e036f3ac9cd401.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "cb4f8f93b816c085dd3f510895b701ad"
+"md5": "590d859e287bf7774f994ddf608e2d6c"
 }
 
 [deps]
 
-source_file="res://level/models/NPC/Cow/Cow_T_Cow_B.png"
-dest_files=["res://.godot/imported/Cow_T_Cow_B.png-a8436d99423c760129b44bbdd0132959.s3tc.ctex"]
+source_file="res://level/models/NPC/Cow/COW_T_Cow_B.png"
+dest_files=["res://.godot/imported/COW_T_Cow_B.png-75153eda7a2b6b1d07e036f3ac9cd401.s3tc.ctex"]
 
 [params]
 
