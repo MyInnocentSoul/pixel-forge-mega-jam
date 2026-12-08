@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cuo1bwj60ccvx"]
 
-[ext_resource type="Script" uid="uid://uhr45b0hvgap" path="res://face_controller.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://tt32hdltncwo" path="res://face_controller.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://c8yke7ygdbp88" path="res://aseprite_layers/aseprite_neck.png" id="2_neck"]
 [ext_resource type="Texture2D" uid="uid://dlorf06uenvdg" path="res://aseprite_layers/aseprite_mouth.png" id="3_mouth"]
 [ext_resource type="Texture2D" uid="uid://boulp5ralk1sg" path="res://aseprite_layers/aseprite_eyes.png" id="4_eyes"]
@@ -8,6 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://dy80avl7e0uyf" path="res://aseprite_layers/aseprite_face.png" id="6_face"]
 [ext_resource type="Texture2D" uid="uid://djkb6l44jkqlr" path="res://aseprite_layers/aseprite_brows_back.png" id="7_brows_back"]
 [ext_resource type="Texture2D" uid="uid://cpq16rtbbupht" path="res://aseprite_layers/aseprite_brows.png" id="8_brows"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_upper_lip"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_lower_lip"]
 
 [node name="Face" type="Node2D" unique_id=51450473]
 script = ExtResource("1_script")
@@ -20,19 +24,16 @@ centered = false
 texture = ExtResource("3_mouth")
 centered = false
 
-[node name="Eyes" type="Sprite2D" parent="." unique_id=622825235]
-texture = ExtResource("4_eyes")
-centered = false
-
 [node name="Jaw" type="Sprite2D" parent="." unique_id=784501791]
 texture = ExtResource("5_jaw")
 centered = false
 
-[node name="FaceBase" type="Sprite2D" parent="." unique_id=1109477101]
-texture = ExtResource("6_face")
+[node name="Eyes" type="Sprite2D" parent="." unique_id=622825235]
+texture = ExtResource("4_eyes")
 centered = false
 
 [node name="BrowRig" type="Node2D" parent="." unique_id=1696575810]
+z_index = 1
 
 [node name="BrowsBack" type="Sprite2D" parent="BrowRig" unique_id=55109384]
 texture = ExtResource("7_brows_back")
@@ -41,3 +42,13 @@ centered = false
 [node name="Brows" type="Sprite2D" parent="BrowRig" unique_id=34116087]
 texture = ExtResource("8_brows")
 centered = false
+
+[node name="FaceBase" type="Sprite2D" parent="." unique_id=1109477101]
+texture = ExtResource("6_face")
+centered = false
+
+[node name="LowerLipMesh" type="MeshInstance2D" parent="." unique_id=1046082247]
+mesh = SubResource("ArrayMesh_lower_lip")
+
+[node name="UpperLipMesh" type="MeshInstance2D" parent="." unique_id=674352114]
+mesh = SubResource("ArrayMesh_upper_lip")

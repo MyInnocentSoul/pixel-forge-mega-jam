@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_chp4e")
 id = &"shack_4"
-lines = Array[String](["What took you so long?", "Are the woods way too heavy for you or something..?", "I hope you didn't try to feed the cows.", "[shake rate=10 level=10]They can bite your fingers off.[/shake]{scary,4,unexpected}", "Well... You are a weird one.", "I don't usually invite strangers, but...", "You seem to mean no harm.", "Hm...", "Fine. Come. {happy,6,weird}"])
+lines = Array[String](["What took you so long?", "Are the woods way too heavy for you or something..?", "I hope you didn't try to feed the cows.", "[shake rate=10 level=10]They can bite your fingers off.[/shake]{scared,4,unexpected}", "Well... You are a weird one.", "I don't usually invite strangers, but...", "You seem to mean no harm.", "Hm...", "Fine. Come. {happy,6,weird}"])
 metadata/_custom_type_script = "uid://8qy0ygb8nwmu"

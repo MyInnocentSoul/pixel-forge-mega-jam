@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8yke7ygdbp88"
-path="res://.godot/imported/aseprite_neck.png-bc95fb369f97b4c57a509ebc986a82bb.ctex"
+path="res://.godot/imported/aseprite_neck.png-6abb5f9ebf352d131e93562b6eb09646.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://aseprite_layers/aseprite_neck.png"
-dest_files=["res://.godot/imported/aseprite_neck.png-bc95fb369f97b4c57a509ebc986a82bb.ctex"]
+source_file="res://face/aseprite_layers/aseprite_neck.png"
+dest_files=["res://.godot/imported/aseprite_neck.png-6abb5f9ebf352d131e93562b6eb09646.ctex"]
 
 [params]
 

@@ -50,7 +50,7 @@ func check_current_step() -> void:
 
 		match _event.completion_action:
 				_event.CompletionAction.TURN_ON_LIGHTS:
-					print("lights function does not exist yet")
+					print("lights funЫction does not exist yet")
 
 		event_current += 1
 

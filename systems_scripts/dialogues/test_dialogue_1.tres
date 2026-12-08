@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_4aah4")
 id = &"test_dialogue_1"
-lines = Array[String](["Test dialogue", "Make an answer {Scary,2,no_smile}", "End of test dialogue"])
+lines = Array[String](["Test dialogue", "Make an answer {scared,2,no_smile}", "End of test dialogue"])
 metadata/_custom_type_script = "uid://8qy0ygb8nwmu"
