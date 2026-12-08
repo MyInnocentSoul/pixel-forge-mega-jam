@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cl2t7nexmdkqx"]
+
+[ext_resource type="Texture2D" uid="uid://d4i5jprc12y7h" path="res://level/models/house/textures/stoneTrim.jpg" id="1_ssvfg"]
+
+[resource]
+albedo_texture = ExtResource("1_ssvfg")

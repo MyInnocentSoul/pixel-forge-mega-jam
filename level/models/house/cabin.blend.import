@@ -41,10 +41,65 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"Cladding": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://level/models/house/mat_house_wood.tres",
+"use_external/path": "uid://ceisly8n5ttv4"
+},
+"Concrete": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://level/models/house/mat_house_white.tres",
+"use_external/path": "uid://cl2t7nexmdkqx"
+},
+"Deck": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://level/models/house/mat_house_wood.tres",
+"use_external/path": "uid://ceisly8n5ttv4"
+},
+"Door_Wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://level/models/house/mat_house_wood.tres",
+"use_external/path": "uid://ceisly8n5ttv4"
+},
+"Fascia": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://level/models/house/mat_house_white.tres",
+"use_external/path": "uid://cl2t7nexmdkqx"
+},
 "Glass": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://level/models/house/window_emissive_mat.tres",
 "use_external/path": "uid://c1ux8oc4ghg3u"
+},
+"Metal_Roof": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://level/models/house/mat_house_roof.tres",
+"use_external/path": "uid://duqsr7qqt7ljv"
+},
+"Oak": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://level/models/house/mat_house_wood.tres",
+"use_external/path": "uid://ceisly8n5ttv4"
+},
+"Soffit": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://level/models/house/mat_house_white.tres",
+"use_external/path": "uid://cl2t7nexmdkqx"
+},
+"Stone_Trim": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://level/models/house/mat_house_white.tres",
+"use_external/path": "uid://cl2t7nexmdkqx"
+},
+"Stone_Wall": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://level/models/house/mat_house_bricks.tres",
+"use_external/path": "uid://cd26n2kp4h4gn"
+},
+"Trim": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://level/models/house/mat_house_wood.tres",
+"use_external/path": "uid://ceisly8n5ttv4"
 }
 }
 }
