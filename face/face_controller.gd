@@ -20,8 +20,10 @@ const LIP_GRID_RIGHT := 133.0
 const LIP_GRID_TOP := 212.0
 const LIP_GRID_BOTTOM := 236.0
 const LIP_GRID_STEP := 2.0
-const BROW_LIMIT := 15.0
-const JAW_LIMIT := 24.0
+const BROW_LIMIT_UP := 15.0
+const BROW_LIMIT_DOWN := 10.0
+const JAW_LIMIT_UP := 7.0
+const JAW_LIMIT_DOWN := 15.0
 const LIP_X_LIMIT := 10.0
 const LIP_Y_LIMIT := 12.0
 const STATE_THRESHOLD := 3.0
@@ -75,9 +77,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		var target := _drag_origin + delta
 		match _drag_feature:
 			"brows":
-				_brow_offset.y = clampf(target.y, -BROW_LIMIT, BROW_LIMIT)
+				_brow_offset.y = clampf(target.y, -BROW_LIMIT_UP, BROW_LIMIT_DOWN)
 			"jaw":
-				_jaw_offset.y = clampf(target.y, -JAW_LIMIT, JAW_LIMIT)
+				_jaw_offset.y = clampf(target.y, -JAW_LIMIT_UP, JAW_LIMIT_DOWN)
 			"upper_left":
 				_upper_left_offset = Vector2(minf(_upper_left_offset.x, clampf(target.x, -LIP_X_LIMIT, 0.0)), clampf(target.y, -LIP_Y_LIMIT, LIP_Y_LIMIT))
 			"upper_right":
