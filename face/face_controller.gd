@@ -27,6 +27,7 @@ const JAW_LIMIT_DOWN := 15.0
 const LIP_X_LIMIT := 10.0
 const LIP_Y_LIMIT := 12.0
 const STATE_THRESHOLD := 3.0
+const IDLE_FACE_STEP := 1.0 / 10.0
 
 @export var sway_amplitude: float = 3.0
 @export var sway_frequency: float = 0.3
@@ -35,6 +36,8 @@ var _sway_center: Vector2
 var _sway_offset_x: float = 0.0
 var _sway_time: float = 0.0
 var _sway_noise := FastNoiseLite.new()
+var _idle_face_time := 0.0
+var _idle_face_accumulator := 0.0
 
 @onready var brow_rig: Node2D = $BrowRig
 @onready var jaw: Sprite2D = $Jaw
@@ -139,13 +142,29 @@ func _pick_feature(point: Vector2) -> String:
 	return best_feature
 
 
+func _idle_y(feature: String, noise_channel: float, amplitude: float) -> float:
+	if _drag_feature == feature:
+		return 0.0
+
+	return _sway_noise.get_noise_1d(_idle_face_time + noise_channel) * amplitude
+
+
 func _apply_offsets() -> void:
-	var forehead_scale := 1.0 + _brow_offset.y / (BROW_CENTER.y - FOREHEAD_TOP)
+	var brow_y := _brow_offset.y + _idle_y("brows", 10.0, 1.4)
+	var jaw_y := _jaw_offset.y + _idle_y("jaw", 20.0, 0.8)
+
+	var left := _upper_left_offset
+	left.y += _idle_y("upper_left", 30.0, 1.0)
+
+	var right := _upper_right_offset
+	right.y += _idle_y("upper_right", 40.0, 1.0)
+
+	var forehead_scale := 1.0 + brow_y / (BROW_CENTER.y - FOREHEAD_TOP)
 	brow_rig.scale = Vector2(1.0, forehead_scale)
 	brow_rig.position = Vector2(0, FOREHEAD_TOP * (1.0 - forehead_scale))
-	jaw.position = _jaw_offset
-	_update_lip_mesh(upper_lip_mesh, _upper_lip_data, UPPER_LIP_PIVOT, _upper_left_offset, _upper_right_offset, 0.0, true)
-	_update_lip_mesh(lower_lip_mesh, _lower_lip_data, LOWER_LIP_PIVOT, _upper_left_offset, _upper_right_offset, _jaw_offset.y)
+	jaw.position = Vector2(_jaw_offset.x, jaw_y)
+	_update_lip_mesh(upper_lip_mesh, _upper_lip_data, UPPER_LIP_PIVOT, left, right, 0.0, true)
+	_update_lip_mesh(lower_lip_mesh, _lower_lip_data, LOWER_LIP_PIVOT, left, right, jaw_y)
 
 
 func _build_lip_mesh(mesh_instance: MeshInstance2D, texture: Texture2D, grid_top: float, grid_bottom: float) -> Dictionary:
@@ -249,6 +268,12 @@ func get_expression_values() -> Dictionary:
 	}
 
 func _process(delta: float) -> void:
+	_idle_face_time += delta
+	_idle_face_accumulator += delta
+	if _idle_face_accumulator >= IDLE_FACE_STEP:
+		_idle_face_accumulator = fmod(_idle_face_accumulator, IDLE_FACE_STEP)
+		_apply_offsets()
+
 	if not _drag_feature.is_empty():
 		return
 

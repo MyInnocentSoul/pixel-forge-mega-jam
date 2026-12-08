@@ -4,3 +4,4 @@
 
 [resource]
 albedo_texture = ExtResource("1_sltpf")
+texture_filter = 2
