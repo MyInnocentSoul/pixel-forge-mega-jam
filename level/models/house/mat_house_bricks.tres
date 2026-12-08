@@ -4,3 +4,5 @@
 
 [resource]
 albedo_texture = ExtResource("1_eon8v")
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar = true

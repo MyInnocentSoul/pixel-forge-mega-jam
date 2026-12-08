@@ -424,7 +424,7 @@ bus = &"SFX"
 [node name="WrongAnswer" type="AudioStreamPlayer" parent="." unique_id=579875108]
 unique_name_in_owner = true
 stream = ExtResource("24_pk5u2")
-volume_db = -25.0
+volume_db = -0.369
 bus = &"SFX"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=715420327]
