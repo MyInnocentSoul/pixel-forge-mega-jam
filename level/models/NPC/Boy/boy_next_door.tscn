@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bt63k62vc2g5i"]
+
+[ext_resource type="PackedScene" uid="uid://cp7wkievym7pk" path="res://level/models/NPC/Boy/TestNPC.glb" id="1_t3ulc"]
+
+[node name="BoyNextDoor" type="Node3D" unique_id=699026188]
+
+[node name="TestNPC" parent="." unique_id=481462090 instance=ExtResource("1_t3ulc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -0.6)

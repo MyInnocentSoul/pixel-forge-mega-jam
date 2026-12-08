@@ -15,6 +15,7 @@ extends Node
 @onready var click_sound_2: AudioStreamPlayer = %ClickSound2
 @onready var wrong_answer: AudioStreamPlayer = %WrongAnswer
 @onready var face_controller: Node = get_node_or_null(face_controller_path)
+@onready var emotion_current: Label = %EmotionCurrent
 
 const SILENT_CHARS := " \t\r\n.,!?…:;—–-«»"
 
@@ -140,6 +141,8 @@ func dialogue_end() -> void:
 	show_char = 0.0
 	dialogue_text.visible_characters = 0
 	dialogue_panel.visible = false
+	gauge_panel.visible = false
+	dialogue_timer.stop()
 	Global.gamemode = Global.GAMEMODE.WALK
 	end_of_dialogue.emit(current_dialogue_id)
 
@@ -156,9 +159,11 @@ func _physics_process(delta: float) -> void:
 	var current_dialogue := dialogues[current_dialogue_num]
 	var current_line = current_dialogue.lines[show_line]
 
+	if face_controller != null:
+		current_emotion = StringName(face_controller.call("get_current_expression"))
+		emotion_current.text = current_emotion
+
 	if dialogue_ongonig:
-		if face_controller != null:
-			current_emotion = StringName(face_controller.call("get_current_expression"))
 
 		var show_char_was := show_char
 		var length := dialogue_text.get_total_character_count()

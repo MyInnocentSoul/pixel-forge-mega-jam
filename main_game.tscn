@@ -182,10 +182,30 @@ anchor_left = 0.06
 anchor_top = 0.09
 anchor_right = 0.06
 anchor_bottom = 0.09
-offset_right = 384.0
-offset_bottom = 40.0
-theme_override_font_sizes/font_size = 24
+offset_right = 340.96
+offset_bottom = 40.000004
+theme_override_font_sizes/font_size = 32
 text = "Current goal: idk"
+
+[node name="EmotionCurrent" type="Label" parent="UI/Split/Phone/PhoneFront" unique_id=675469549]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.09
+anchor_right = 0.06
+anchor_bottom = 0.09
+offset_top = 436.68
+offset_right = 340.96
+offset_bottom = 492.68
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 6
+theme_override_font_sizes/font_size = 48
+text = "SAD"
+horizontal_alignment = 1
+vertical_alignment = 2
 
 [node name="RightPart" type="MarginContainer" parent="UI/Split" unique_id=232028529]
 layout_mode = 2
@@ -386,7 +406,6 @@ unique_name_in_owner = true
 
 [node name="DialogueSystem" type="Node" parent="." unique_id=1667840563]
 unique_name_in_owner = true
-process_mode = 1
 script = ExtResource("6_2pltu")
 wrong_emotion_replies = ExtResource("11_krmtw")
 dialogues = Array[ExtResource("7_f52ns")]([ExtResource("14_qpaub"), ExtResource("15_an1vu"), ExtResource("16_an1vu"), ExtResource("17_borgi")])
@@ -424,7 +443,7 @@ bus = &"SFX"
 [node name="WrongAnswer" type="AudioStreamPlayer" parent="." unique_id=579875108]
 unique_name_in_owner = true
 stream = ExtResource("24_pk5u2")
-volume_db = -0.369
+volume_db = -5.0
 bus = &"SFX"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=715420327]

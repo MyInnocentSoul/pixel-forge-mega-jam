@@ -204,19 +204,22 @@ func _update_lip_mesh(mesh_instance: MeshInstance2D, data: Dictionary, pivot: Ve
 func get_current_expression() -> StringName:
 	var brow_up := _brow_offset.y <= -STATE_THRESHOLD
 	var brow_down := _brow_offset.y >= STATE_THRESHOLD
-	var jaw_open := _jaw_offset.y >= STATE_THRESHOLD
+	var jaw_open := _jaw_offset.y >= STATE_THRESHOLD*3
 	var mouth_corners_y := (_upper_left_offset.y + _upper_right_offset.y) * 0.5
 	var mouth_corners_down := mouth_corners_y >= STATE_THRESHOLD
 	var mouth_corners_up := mouth_corners_y <= -STATE_THRESHOLD
-	if brow_up and jaw_open:
-		return &"scared"
-	if jaw_open and not brow_down:
-		return &"surprised"
-	if brow_down or mouth_corners_down:
-		return &"sad"
-	if mouth_corners_up:
-		return &"happy"
-	return &"neutral"
+	if jaw_open:
+		if brow_up:
+			return &"scared"
+		else:
+			return &"surprised"
+	else:
+		if mouth_corners_up:
+			return &"happy"
+		elif mouth_corners_down:
+			return &"sad"
+		else:
+			return &"neutral"
 
 
 func get_expression_values() -> Dictionary:
