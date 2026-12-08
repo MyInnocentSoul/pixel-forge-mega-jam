@@ -68,7 +68,7 @@ func _input(event: InputEvent) -> void:
 			if can_interact:
 				raycast_target.interact(self)
 				get_viewport().set_input_as_handled()
-		else:
+		elif Global.gamemode == Global.GAMEMODE.DIALOGUE:
 			Global.dialogue_system.dialogue_click()
 
 		

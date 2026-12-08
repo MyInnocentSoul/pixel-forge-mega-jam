@@ -143,8 +143,9 @@ func dialogue_end() -> void:
 	dialogue_panel.visible = false
 	gauge_panel.visible = false
 	dialogue_timer.stop()
-	Global.gamemode = Global.GAMEMODE.WALK
 	end_of_dialogue.emit(current_dialogue_id)
+	if Global.gamemode == Global.GAMEMODE.DIALOGUE:
+		Global.gamemode = Global.GAMEMODE.WALK
 
 
 func _ready() -> void:

@@ -48,10 +48,6 @@ func check_current_step() -> void:
 		if !has_fact(_event.id):
 			break
 
-		match _event.completion_action:
-				_event.CompletionAction.TURN_ON_LIGHTS:
-					print("lights funЫction does not exist yet")
-
 		event_current += 1
 
 	checking = false

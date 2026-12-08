@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bbq7f5ypcs6eb"]
 
 [ext_resource type="PackedScene" uid="uid://boa1qcnpplavd" path="res://level/models/house/cabin.blend" id="1_m8njj"]
+[ext_resource type="Script" uid="uid://bkcdaxvnqf1vn" path="res://level/models/house/house.gd" id="1_psypg"]
 [ext_resource type="PackedScene" uid="uid://fpqjf6cqdcq3" path="res://event_objects/test_event_npc/test_event_npc.tscn" id="2_0ec8k"]
 [ext_resource type="Material" uid="uid://cupy306e0ryvi" path="res://level/models/mat_darkness.tres" id="3_3hrxm"]
 [ext_resource type="PackedScene" uid="uid://tn8ya1jr05mh" path="res://level/models/house/door.tscn" id="4_sur16"]
@@ -28,6 +29,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0, -2.475, -2.22, -2.295]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CutsceneCamera:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.76666665, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.9, 5.07), Vector3(0, 1.71, 4.92), Vector3(0, 2.12, 3.66)]
+}
 
 [sub_resource type="Animation" id="Animation_4em7n"]
 length = 0.001
@@ -43,6 +56,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [0.0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CutsceneCamera:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.9000001, 4.7999997)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_psypg"]
 _data = {
@@ -51,6 +76,7 @@ _data = {
 }
 
 [node name="House" type="StaticBody3D" unique_id=1945572332]
+script = ExtResource("1_psypg")
 
 [node name="cabin" parent="." unique_id=1854779198 instance=ExtResource("1_m8njj")]
 
@@ -126,5 +152,8 @@ libraries/ = SubResource("AnimationLibrary_psypg")
 
 [node name="BoyNextDoor" parent="." unique_id=699026188 instance=ExtResource("5_4em7n")]
 transform = Transform3D(1.4, 0, 0, 0, 1.3946726, -0.122018, 0, 0.122018, 1.3946726, -0.1, 0.2, 3.0000002)
+
+[node name="CutsceneCamera" type="Camera3D" parent="." unique_id=917476262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9000001, 4.7999997)
 
 [editable path="cabin"]

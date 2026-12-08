@@ -4,6 +4,7 @@ enum GAMEMODE {
 	WALK,
 	DIALOGUE,
 	PAUSE,
+	CUTSCENE,
 }
 
 var mouse_sens : float = 1.0
