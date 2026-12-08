@@ -24,6 +24,8 @@
 [ext_resource type="AudioStream" uid="uid://68bjs4bseqnu" path="res://sounds/sfx_interface_click.ogg" id="22_vn0ol"]
 [ext_resource type="AudioStream" uid="uid://b44thtul0mc85" path="res://sounds/sfx_interface_click_2.ogg" id="23_wt57k"]
 [ext_resource type="AudioStream" uid="uid://jq6sxplg10h0" path="res://sounds/Spooky Ambience.ogg" id="24_pk5u2"]
+[ext_resource type="AudioStream" uid="uid://182qbljhi4rl" path="res://sounds/music/music_1.ogg" id="25_lfj8l"]
+[ext_resource type="AudioStream" uid="uid://dwvhsx4jyc7k5" path="res://sounds/music/music_2.ogg" id="26_ac0cv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o4ny4"]
 shader = ExtResource("2_dugkq")
@@ -98,6 +100,13 @@ random_pitch = 1.122462
 streams_count = 1
 stream_0/stream = ExtResource("23_wt57k")
 
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_o4ny4"]
+stream_count = 2
+stream_0/stream = ExtResource("25_lfj8l")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("26_ac0cv")
+stream_1/volume = -10.0
+
 [node name="MainGame" type="Node" unique_id=1706614314]
 process_mode = 3
 script = ExtResource("1_1oj5k")
@@ -166,6 +175,7 @@ expand_mode = 3
 [node name="PhoneFront" type="TextureRect" parent="UI/Split/Phone" unique_id=972688909]
 texture_filter = 1
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("5_mf81u")
 expand_mode = 3
 stretch_mode = 5
@@ -421,3 +431,10 @@ unique_name_in_owner = true
 stream = ExtResource("24_pk5u2")
 volume_db = -25.0
 bus = &"SFX"
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=715420327]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamSynchronized_o4ny4")
+volume_db = -15.0
+autoplay = true
+bus = &"Music"

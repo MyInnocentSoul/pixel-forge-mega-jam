@@ -56,5 +56,5 @@ multimesh = SubResource("MultiMesh_6hi0t")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.100000024)
 stream = ExtResource("6_rw1nd")
-volume_db = -20.0
+volume_db = -30.0
 bus = &"SFX"
