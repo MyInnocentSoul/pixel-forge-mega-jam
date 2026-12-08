@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://tn8ya1jr05mh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_o4ny4"]
+size = Vector3(1, 2, 0.1)
+
+[node name="Door" type="Node3D" unique_id=2057419094]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1795638059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.050000012)
+mesh = SubResource("BoxMesh_o4ny4")
