@@ -2,14 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qo7ji7o864k7"
+uid="uid://wd4fwermjfmo"
 path.s3tc="res://.godot/imported/TestNPC_face native lanza.png-2a268587a610cfb1346cd6d3cd5b9fd3.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "03203e879f15c9ce2a9dea80f3cd3464"
+"md5": "96480ad4fe9ab1db2dfa892060a186d1"
 }
 
 [deps]
