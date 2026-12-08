@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bquc2iv365cww" path="res://level/temp_test_world.tscn" id="2_komg3"]
 [ext_resource type="PackedScene" uid="uid://dt4g6swjgvh47" path="res://player/player.tscn" id="2_xe2we"]
 [ext_resource type="PackedScene" uid="uid://dc8gr470sqqt4" path="res://level/models/NPC/Cow/Cow.glb" id="3_komg3"]
+[ext_resource type="Script" uid="uid://dv76v0803f06n" path="res://level/fish_node.gd" id="4_4sx37"]
 [ext_resource type="PackedScene" uid="uid://djtxi1qlbt545" path="res://level/models/fish/Salmon Fish.glb" id="5_rkxjk"]
 
 [node name="GameLevel" type="Node3D" unique_id=1513728385]
@@ -37,18 +38,23 @@ target_node = NodePath("../../../../Player")
 bone_name = "DEF-spine.018"
 bone = 30
 
-[node name="Salmon Fish" type="Node3D" parent="." unique_id=2078111473]
+[node name="FishNode" type="Node3D" parent="." unique_id=2078111473]
+script = ExtResource("4_4sx37")
+bob_height = 1.81
+side_drift = 1.8
+wave_frequency = 0.065
+roll_degrees = 1.65
 
-[node name="Salmon Fish" parent="Salmon Fish" unique_id=890650020 instance=ExtResource("5_rkxjk")]
+[node name="Salmon Fish" parent="FishNode" unique_id=890650020 instance=ExtResource("5_rkxjk")]
 transform = Transform3D(5.662391, -1.0060403, -5.5610433, 0.99096054, 7.927, -0.42504182, 5.56375, -0.3880027, 5.735341, 23.958578, 19.56718, 38.730434)
 
-[node name="Salmon Fish2" parent="Salmon Fish" unique_id=1048309585 instance=ExtResource("5_rkxjk")]
+[node name="Salmon Fish2" parent="FishNode" unique_id=1048309585 instance=ExtResource("5_rkxjk")]
 transform = Transform3D(3.588387, -0.025174774, 7.150024, 2.2857113, 7.5842037, -1.1204282, -6.7748795, 2.545428, 3.4090753, 8.0116005, 19.5, -11.393291)
 
-[node name="Salmon Fish3" parent="Salmon Fish" unique_id=764749028 instance=ExtResource("5_rkxjk")]
+[node name="Salmon Fish3" parent="FishNode" unique_id=764749028 instance=ExtResource("5_rkxjk")]
 transform = Transform3D(-7.572007, 2.5697865, -0.24677782, 2.5684228, 7.576027, 0.08370696, 0.2605881, 0, -7.9957557, -29.541534, 21.433628, 21.80227)
 
-[node name="Salmon Fish4" parent="Salmon Fish" unique_id=493993180 instance=ExtResource("5_rkxjk")]
+[node name="Salmon Fish4" parent="FishNode" unique_id=493993180 instance=ExtResource("5_rkxjk")]
 transform = Transform3D(-1.1290674, -0.91201925, 7.867238, 3.0722408, 7.2740808, 1.2841697, -7.2997637, 3.202495, -0.6763729, -16.296282, 25.973328, -11.393291)
 
 [editable path="Cow"]

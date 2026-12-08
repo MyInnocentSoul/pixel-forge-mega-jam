@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dy80avl7e0uyf" path="res://face/aseprite_layers/aseprite_face.png" id="6_face"]
 [ext_resource type="Texture2D" uid="uid://djkb6l44jkqlr" path="res://face/aseprite_layers/aseprite_brows_back.png" id="7_brows_back"]
 [ext_resource type="Texture2D" uid="uid://cpq16rtbbupht" path="res://face/aseprite_layers/aseprite_brows.png" id="8_brows"]
+[ext_resource type="Texture2D" uid="uid://b3e8obxxcpblq" path="res://level/models/Lantern/lantern_circle.png" id="9_fbgjq"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_lower_lip"]
 
@@ -53,6 +54,7 @@ _data = {
 
 [node name="Face" type="Node2D" unique_id=51450473]
 script = ExtResource("1_script")
+sway_frequency = 0.1
 
 [node name="Neck" type="Sprite2D" parent="." unique_id=1811506880]
 texture = ExtResource("2_neck")
@@ -70,8 +72,11 @@ centered = false
 texture = ExtResource("4_eyes")
 centered = false
 
+[node name="FaceBase" type="Sprite2D" parent="." unique_id=1109477101]
+texture = ExtResource("6_face")
+centered = false
+
 [node name="BrowRig" type="Node2D" parent="." unique_id=1696575810]
-z_index = 1
 
 [node name="BrowsBack" type="Sprite2D" parent="BrowRig" unique_id=55109384]
 texture = ExtResource("7_brows_back")
@@ -79,10 +84,6 @@ centered = false
 
 [node name="Brows" type="Sprite2D" parent="BrowRig" unique_id=34116087]
 texture = ExtResource("8_brows")
-centered = false
-
-[node name="FaceBase" type="Sprite2D" parent="." unique_id=1109477101]
-texture = ExtResource("6_face")
 centered = false
 
 [node name="LowerLipMesh" type="MeshInstance2D" parent="." unique_id=1046082247]
@@ -95,3 +96,17 @@ mesh = SubResource("ArrayMesh_upper_lip")
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_fsx6e")
 autoplay = &"eyes"
+
+[node name="RedEyes" type="Node2D" parent="." unique_id=1267891113]
+
+[node name="LanternCircle" type="Sprite2D" parent="RedEyes" unique_id=1878288833]
+modulate = Color(1, 0, 0, 0.7058824)
+position = Vector2(67, 163)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("9_fbgjq")
+
+[node name="LanternCircle2" type="Sprite2D" parent="RedEyes" unique_id=472479604]
+modulate = Color(1, 0, 0, 0.7058824)
+position = Vector2(127, 163)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("9_fbgjq")

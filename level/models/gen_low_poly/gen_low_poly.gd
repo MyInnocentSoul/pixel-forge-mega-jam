@@ -7,8 +7,8 @@ extends StaticBody3D
 
 var working : bool = false
 
-#func can_interact() -> bool:
-#	return Global.event_system.has_fact(&"shack_1")
+func can_interact() -> bool:
+	return Global.event_system.has_fact(&"shack_1")
 
 func interact(player : Player) -> void:
 	if working:

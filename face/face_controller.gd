@@ -28,10 +28,19 @@ const LIP_X_LIMIT := 10.0
 const LIP_Y_LIMIT := 12.0
 const STATE_THRESHOLD := 3.0
 
+@export var sway_amplitude: float = 3.0
+@export var sway_frequency: float = 0.3
+@export var sway_noise_amplitude: float = 1.2
+var _sway_center: Vector2
+var _sway_offset_x: float = 0.0
+var _sway_time: float = 0.0
+var _sway_noise := FastNoiseLite.new()
+
 @onready var brow_rig: Node2D = $BrowRig
 @onready var jaw: Sprite2D = $Jaw
 @onready var upper_lip_mesh: MeshInstance2D = $UpperLipMesh
 @onready var lower_lip_mesh: MeshInstance2D = $LowerLipMesh
+@onready var red_eyes: Node2D = $RedEyes
 
 const UPPER_LIP_TEXTURE: Texture2D = preload("res://face/aseprite_layers/aseprite_lips_up.png")
 const LOWER_LIP_TEXTURE: Texture2D = preload("res://face/aseprite_layers/aseprite_lips_down.png")
@@ -49,17 +58,25 @@ var _lower_lip_data: Dictionary = {}
 
 
 func _ready() -> void:
+	_sway_center = position
+	_sway_noise.frequency = 0.65
+	_sway_noise.fractal_type = FastNoiseLite.FRACTAL_NONE
 	#scale = Vector2(1.8, 1.8)
 	get_viewport().size_changed.connect(_center_face)
 	#_center_face()
 	_upper_lip_data = _build_lip_mesh(upper_lip_mesh, UPPER_LIP_TEXTURE, LIP_GRID_TOP, LIP_GRID_BOTTOM)
 	_lower_lip_data = _build_lip_mesh(lower_lip_mesh, LOWER_LIP_TEXTURE, LOWER_LIP_GRID_TOP, LOWER_LIP_GRID_BOTTOM)
+	Global.gamemode_changed.connect(_update_red_eyes)
+	_update_red_eyes()
 	_apply_offsets()
 
 
 func _center_face() -> void:
-	position = (get_viewport_rect().size - FACE_SIZE * scale) * 0.5
+	_sway_center = (get_viewport_rect().size - FACE_SIZE * scale) * 0.5
+	position = _sway_center + Vector2(_sway_offset_x, 0.0)
 
+func _update_red_eyes() -> void:
+	red_eyes.visible = Global.gamemode == Global.GAMEMODE.CUTSCENE
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -230,3 +247,14 @@ func get_expression_values() -> Dictionary:
 		"upper_lip_left": _upper_left_offset,
 		"upper_lip_right": _upper_right_offset,
 	}
+
+func _process(delta: float) -> void:
+	if not _drag_feature.is_empty():
+		return
+
+	_sway_time += delta
+	var wave := sin(_sway_time * TAU * sway_frequency) * sway_amplitude
+	var noise_offset := _sway_noise.get_noise_1d(_sway_time) * sway_noise_amplitude
+
+	_sway_offset_x = wave + noise_offset
+	position.x = _sway_center.x + _sway_offset_x

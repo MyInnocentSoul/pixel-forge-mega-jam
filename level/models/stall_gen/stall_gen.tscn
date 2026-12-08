@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cwxtd1wti2y8v"]
+
+[ext_resource type="PackedScene" uid="uid://bdf4o6gbop11i" path="res://level/models/stall_gen/Stall_gen.glb" id="1_he6i6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o4ny4"]
+size = Vector3(0.16145019, 0.90000004, 3.3148804)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ntkwc"]
+size = Vector3(1.1, 1, 0.17675781)
+
+[node name="StallGen" type="StaticBody3D" unique_id=1033759839]
+
+[node name="Stall_gen" parent="." unique_id=417767504 instance=ExtResource("1_he6i6")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556988549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7777963, 0.45000002, 0.31411743)
+shape = SubResource("BoxShape3D_o4ny4")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1158881417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3499999, 0.5, -1.2632813)
+shape = SubResource("BoxShape3D_ntkwc")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=451234924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3499999, 0.5, 1.8932462)
+shape = SubResource("BoxShape3D_ntkwc")

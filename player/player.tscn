@@ -108,6 +108,7 @@ transform = Transform3D(-0.951188, 0.047920845, -0.3048679, 0.06139511, 0.997508
 
 [node name="AimCross" type="Label" parent="PlayerGUI" unique_id=1514238634]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(32, 32)
 anchors_preset = -1
 anchor_left = 0.5
