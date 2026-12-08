@@ -33,6 +33,8 @@ var direction : Vector3 = Vector3.ZERO
 var raycast_target : Node3D = null
 var can_interact : bool = false
 
+var dialogue_focus: Node3D
+
 func _ready() -> void:
 	player_bob.visible = false
 	get_viewport().size_changed.connect(_update_camera_framing)
@@ -72,6 +74,9 @@ func _input(event: InputEvent) -> void:
 		
 
 func _physics_process(delta: float) -> void:
+	#камера при диалоге
+	_update_dialogue_focus(delta)
+
 	#гравитация
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -141,6 +146,29 @@ func _physics_process(delta: float) -> void:
 	else:
 		interact_with.visible = false
 
+
+func set_dialogue_focus(target: Node3D) -> void:
+	dialogue_focus = target
+
+func _update_dialogue_focus(delta: float) -> void:
+	if Global.gamemode == Global.GAMEMODE.WALK:
+		dialogue_focus = null
+		return
+
+	if Global.gamemode != Global.GAMEMODE.DIALOGUE or not is_instance_valid(dialogue_focus):
+		return
+
+	var to_target := dialogue_focus.global_position - camera.global_position
+	var horizontal_distance := Vector2(to_target.x, to_target.z).length()
+	var weight := 1.0 - exp(-10.0 * delta)
+
+	if horizontal_distance > 0.001:
+		var target_yaw := atan2(-to_target.x, -to_target.z)
+		global_rotation.y = lerp_angle(global_rotation.y, target_yaw, weight)
+
+	var target_pitch := atan2(to_target.y, horizontal_distance)
+	target_pitch = clampf(target_pitch, deg_to_rad(-35.0), deg_to_rad(40.0))
+	head.rotation.x = lerp_angle(head.rotation.x, target_pitch, weight)
 
 
 #перенастроить положение камеры, чтобы сместить её центр

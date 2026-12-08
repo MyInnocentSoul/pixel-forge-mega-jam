@@ -30,3 +30,6 @@ shape = SubResource("BoxShape3D_mqh6l")
 stream = SubResource("AudioStreamRandomizer_o4ny4")
 volume_db = -15.0
 bus = &"SFX"
+
+[node name="DialogueFocus" type="Marker3D" parent="." unique_id=604521821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20000002, 0)
