@@ -53,8 +53,8 @@ _subresources={
 },
 "Deck": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://level/models/house/mat_house_wood.tres",
-"use_external/path": "uid://ceisly8n5ttv4"
+"use_external/fallback_path": "res://level/models/house/mat_house_bricks.tres",
+"use_external/path": "uid://cd26n2kp4h4gn"
 },
 "Door_Wood": {
 "use_external/enabled": true,
@@ -78,8 +78,8 @@ _subresources={
 },
 "Oak": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://level/models/house/mat_house_wood.tres",
-"use_external/path": "uid://ceisly8n5ttv4"
+"use_external/fallback_path": "res://level/models/house/mat_house_bricks.tres",
+"use_external/path": "uid://cd26n2kp4h4gn"
 },
 "Soffit": {
 "use_external/enabled": true,
@@ -98,8 +98,8 @@ _subresources={
 },
 "Trim": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://level/models/house/mat_house_wood.tres",
-"use_external/path": "uid://ceisly8n5ttv4"
+"use_external/fallback_path": "res://level/models/house/mat_house_white.tres",
+"use_external/path": "uid://cl2t7nexmdkqx"
 }
 }
 }

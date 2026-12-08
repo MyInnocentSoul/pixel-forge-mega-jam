@@ -8,4 +8,5 @@ diffuse_mode = 1
 specular_mode = 2
 albedo_texture = ExtResource("1_7gcln")
 metallic_specular = 0.0
+uv1_scale = Vector3(2, 2, 2)
 texture_filter = 2
