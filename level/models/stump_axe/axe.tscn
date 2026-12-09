@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cb0vyxo2ckrei"]
+
+[ext_resource type="PackedScene" uid="uid://do1aviykj66o1" path="res://level/models/stump_axe/Stump_Axe_01.fbx" id="1_j7osr"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_o4ny4"]
+height = 0.5
+radius = 0.2
+
+[node name="Axe" type="StaticBody3D" unique_id=1720629202]
+
+[node name="Stump_Axe_01" parent="." unique_id=550596859 instance=ExtResource("1_j7osr")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1130554199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24999999, 0)
+shape = SubResource("CylinderShape3D_o4ny4")

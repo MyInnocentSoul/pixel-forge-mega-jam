@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://b8d5vlufq4uc6" path="res://level/models/Stall/Stall.glb" id="16_weh3b"]
 [ext_resource type="Material" uid="uid://cupy306e0ryvi" path="res://level/models/mat_darkness.tres" id="17_x7odm"]
 [ext_resource type="AudioStream" uid="uid://dam5rvat8aw8a" path="res://sounds/sfx_lamp_broke.ogg" id="18_weh3b"]
+[ext_resource type="PackedScene" uid="uid://cb0vyxo2ckrei" path="res://level/models/stump_axe/axe.tscn" id="18_x7odm"]
 
 [sub_resource type="Animation" id="Animation_weh3b"]
 length = 0.001
@@ -93,9 +94,6 @@ height = 1.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5svnr"]
 size = Vector3(4.5756226, 5.601776, 3.347107)
-
-[sub_resource type="BoxMesh" id="BoxMesh_58aj8"]
-size = Vector3(3, 3.6710205, 4.4644775)
 
 [node name="TempTestWorld" type="Node3D" unique_id=852490640]
 
@@ -207,7 +205,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.5, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 3, 8)
 
 [node name="Lantern8" parent="LanternsController" unique_id=618673591 instance=ExtResource("16_u2ktk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, -0.80335796, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, -0.30335796, 5)
 
 [node name="LanternSound" type="AudioStreamPlayer" parent="LanternsController" unique_id=1274677627]
 stream = ExtResource("18_weh3b")
@@ -344,12 +342,49 @@ transform = Transform3D(1.4999888, 2.9802322e-08, -0.0057899207, -2.5331974e-07,
 transform = Transform3D(0.9999999, -1.3724785e-12, 2.759043e-07, 2.414735e-14, 1, -7.2617468e-12, 0, -4.28102e-13, 1, 0.43719864, 0.42228055, 0.3497095)
 shape = SubResource("BoxShape3D_5svnr")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=837556924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, -2.7097778, -15.685242)
-material_override = ExtResource("17_x7odm")
-mesh = SubResource("BoxMesh_58aj8")
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Stall" unique_id=32902795]
+material_override = ExtResource("12_u2ktk")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=61876629]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.161251, -5.771584, -15.685242)
+[node name="CSGBox3D" type="CSGBox3D" parent="Stall/CSGCombiner3D" unique_id=830340463]
+transform = Transform3D(0.9999999, -8.4225335e-13, 1.6018748e-07, 2.414735e-14, 1, -4.6185278e-12, 0, -2.0339286e-13, 1, 0.70643044, 0.99999905, 1.9166498)
+size = Vector3(3, 3, 0.1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Stall/CSGCombiner3D" unique_id=804312160]
+transform = Transform3D(0.9999999, -8.422603e-13, 1.6088597e-07, 2.414735e-14, 1, -4.6469495e-12, 0, -2.060574e-13, 1, 0.69407845, 0.9999988, -1.28333)
+size = Vector3(3, 3, 0.1)
+
+[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="Stall" unique_id=1022532452]
 material_override = ExtResource("17_x7odm")
-mesh = SubResource("BoxMesh_58aj8")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Stall/CSGCombiner3D2" unique_id=555944379]
+transform = Transform3D(0.9999999, -9.156148e-13, 1.9627623e-07, 2.414735e-14, 1, -4.8316906e-12, 0, -3.410605e-13, 1, -0.5999985, 0.15000033, 0.30000114)
+size = Vector3(2.2, 1.3000001, 3)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Stall/CSGCombiner3D2" unique_id=589503318]
+transform = Transform3D(0.9999999, -1.7266917e-12, 3.7322752e-07, 2.414735e-14, 1, -1.0075496e-11, 0, -6.1195493e-13, 1, 0.65000343, 1.0000019, 0.29999542)
+size = Vector3(2.7, 3, 3)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Stall/CSGCombiner3D2/CSGBox3D2" unique_id=1870538160]
+transform = Transform3D(1, 2.2967739e-15, 0, -6.4892536e-14, 1.0000004, 0, -9.313226e-10, -8.881784e-16, 1, -1.6666565, 0.39999986, 0.0064325333)
+operation = 2
+radius = 1.4
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Stall/CSGCombiner3D2" unique_id=470054707]
+transform = Transform3D(0.9999999, -1.4400807e-12, 2.8777868e-07, 2.414735e-14, 1, -7.588596e-12, 0, -4.52971e-13, 1, 0.55000114, 1.4166679, -1.1500025)
+size = Vector3(2.9, 2.1000001, 0.1)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Stall/CSGCombiner3D2" unique_id=204630119]
+transform = Transform3D(0.9999999, -1.4631733e-12, 2.917368e-07, 2.414735e-14, 1, -7.7733375e-12, 0, -4.52971e-13, 1, 0.5613251, 1.4166687, 1.7833109)
+size = Vector3(2.9, 2.1000001, 0.1)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Stall/CSGCombiner3D2" unique_id=366240780]
+transform = Transform3D(0.9999999, -2.0882393e-12, 4.5937486e-07, 2.414735e-14, 1, -1.263345e-11, 0, -8.56204e-13, 1, 0.6113224, 2.7500038, 0.28330612)
+size = Vector3(3.4, 0.5, 3.1000001)
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Stall/CSGCombiner3D2" unique_id=548854009]
+transform = Transform3D(0.9999999, -1.3707785e-14, 2.561137e-09, 2.414735e-14, 1, 0, 0, -9.769963e-15, 1, -1.8594465, 2.5333347, 1.8738565)
+polygon = PackedVector2Array(0, 0, 0.8, 0.5, 0.8, 0)
+depth = 3.1
+
+[node name="Axe" parent="." unique_id=1720629202 instance=ExtResource("18_x7odm")]
+transform = Transform3D(1.3995191, 0.3882286, -0.375, -0.375, 1.4488888, 0.10048096, 0.3882286, 0, 1.4488888, 16.396303, -5.6980724, -18.564201)

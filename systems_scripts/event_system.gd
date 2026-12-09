@@ -18,7 +18,7 @@ func report_fact(id: StringName) -> void:
 	facts_done[id] = true
 	check_current_step()
 	target_db = -10.0
-	var _db_add = 5
+	var _db_add = 6
 	if has_fact(&"shack_1"):
 		target_db += _db_add;
 	if has_fact(&"shack_2"):
@@ -55,7 +55,7 @@ func check_current_step() -> void:
 	if event_current < events.size():
 		goal.text = "to do: "+events[event_current].objective
 	else:
-		goal.text = "to do: no objectives left"
+		goal.text = "to do: EAT EAT EAT EAT"
 
 func _ready() -> void:
 	Global.event_system = self

@@ -4,4 +4,5 @@
 
 [resource]
 albedo_texture = ExtResource("1_c8osd")
+roughness = 0.0
 uv1_triplanar = true

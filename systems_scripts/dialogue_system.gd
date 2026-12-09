@@ -16,6 +16,7 @@ extends Node
 @onready var wrong_answer: AudioStreamPlayer = %WrongAnswer
 @onready var face_controller: Node = get_node_or_null(face_controller_path)
 @onready var emotion_current: Label = %EmotionCurrent
+@onready var tip: TextureRect = %Tip
 
 const SILENT_CHARS := " \t\r\n.,!?…:;—–-«»"
 
@@ -53,7 +54,6 @@ func emotion_button_click() -> void:
 func submit_emotion() -> void:
 	var do_next := false
 	var current_dialogue := dialogues[current_dialogue_num]
-	var current_line := current_dialogue.lines[show_line]
 
 	if dialogue_text.visible_ratio < 1.0:
 		dialogue_text.visible_ratio = 1.0
@@ -157,9 +157,6 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var current_dialogue := dialogues[current_dialogue_num]
-	var current_line = current_dialogue.lines[show_line]
-
 	if face_controller != null:
 		current_emotion = StringName(face_controller.call("get_current_expression"))
 		emotion_current.text = current_emotion
@@ -178,15 +175,20 @@ func _physics_process(delta: float) -> void:
 				chars_to_speak += 1
 				if (chars_to_speak + 4) % 5 == 0:
 					dialogue_sound.play()
+		
+		if expected_emotion != &"":
+			tip.visible = true
+			emotion_button.visible = true
+			emotion_button.text = String(current_emotion)
+			gauge_panel.visible = true
+			gauge_panel.max_value = time
+			gauge_panel.value = dialogue_timer.time_left
+		else:
+			tip.visible = false
+			emotion_button.visible = false
+			gauge_panel.visible = false
 	else:
 		dialogue_text.visible_characters = 0
-
-	if expected_emotion != &"":
-		emotion_button.visible = true
-		emotion_button.text = String(current_emotion)
-		gauge_panel.visible = true
-		gauge_panel.max_value = time
-		gauge_panel.value = dialogue_timer.time_left
-	else:
+		tip.visible = false
 		emotion_button.visible = false
 		gauge_panel.visible = false
