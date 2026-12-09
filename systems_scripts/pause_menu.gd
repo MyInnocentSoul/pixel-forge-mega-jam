@@ -48,6 +48,8 @@ func button_continue() -> void:
 	Global.gamemode = Global.GAMEMODE.WALK
 
 func _input(event: InputEvent) -> void:
+	if continue_button.disabled:
+		return
 	if event.is_action_pressed("Pause"):
 		if Global.gamemode == Global.GAMEMODE.PAUSE:
 			Global.gamemode = Global.GAMEMODE.WALK

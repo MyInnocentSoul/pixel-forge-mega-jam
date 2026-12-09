@@ -63,6 +63,27 @@ func lanterns_disable() -> void:
 	lanterns_enabled = false
 
 
+func warm_up_display(camera: Camera3D) -> void:
+	if camera == null or lanterns.is_empty():
+		return
+
+	var start_view := camera.transform
+	var was_enabled := lanterns_enabled
+	var bulb := lanterns[0].get_node("LightsOnGroup/LightBulb") as OmniLight3D
+	var target := bulb.global_position
+	camera.look_at_from_position(target + Vector3(3.0, 0.6, 4.0), target)
+	camera.reset_physics_interpolation()
+	lanterns_enable()
+
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+
+	if not was_enabled:
+		lanterns_disable()
+	camera.transform = start_view
+	camera.reset_physics_interpolation()
+
+
 func lantern_effect() -> void:
 	animation_play.play("color_effect")
 	lanterns_disable()

@@ -298,6 +298,7 @@ layout_mode = 2
 show_percentage = false
 
 [node name="PauseMenu" type="ColorRect" parent="UI/Split/RightPart" unique_id=698831130]
+visible = false
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -437,6 +438,7 @@ layout_mode = 2
 [node name="ContinueButton" type="Button" parent="UI/Split/RightPart/PauseMenu/VBoxContainer/Start" unique_id=219163400]
 unique_name_in_owner = true
 layout_mode = 2
+disabled = true
 action_mode = 0
 text = "PLAY"
 
@@ -474,7 +476,6 @@ bus = &"Speech"
 [node name="AmbientSound" type="AudioStreamPlayer" parent="." unique_id=446639437]
 stream = ExtResource("21_euc45")
 volume_db = -25.0
-autoplay = true
 bus = &"Music"
 
 [node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1658637147]
@@ -501,3 +502,28 @@ stream = SubResource("AudioStreamSynchronized_o4ny4")
 volume_db = -15.0
 autoplay = true
 bus = &"Music"
+
+[node name="BootScreen" type="CanvasLayer" parent="." unique_id=813450607]
+layer = 10
+visible = false
+
+[node name="Background" type="ColorRect" parent="BootScreen" unique_id=1244996696]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_l5ukw")
+color = Color(0, 0, 0, 1)
+
+[node name="BootStatus" type="Label" parent="BootScreen/Background" unique_id=634580883]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Loading level..."
+horizontal_alignment = 1
+vertical_alignment = 1

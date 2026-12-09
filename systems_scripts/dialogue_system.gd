@@ -156,6 +156,28 @@ func _ready() -> void:
 	emotion_button.pressed.connect(emotion_button_click)
 
 
+func warm_up_display() -> void:
+	if dialogues.is_empty() or dialogues[0].lines.is_empty():
+		return
+
+	var previous_text := dialogue_text.text
+	var previous_visible_characters := dialogue_text.visible_characters
+	var was_visible := dialogue_panel.visible
+	var was_processing := is_physics_processing()
+	set_physics_process(false)
+	dialogue_text.text = dialogues[0].lines[0]
+	dialogue_text.visible_characters = -1
+	dialogue_panel.show()
+
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+
+	dialogue_text.text = previous_text
+	dialogue_text.visible_characters = previous_visible_characters
+	dialogue_panel.visible = was_visible
+	set_physics_process(was_processing)
+
+
 func _physics_process(delta: float) -> void:
 	if face_controller != null:
 		current_emotion = StringName(face_controller.call("get_current_expression"))
