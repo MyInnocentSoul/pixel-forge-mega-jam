@@ -101,9 +101,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			"jaw":
 				_jaw_offset.y = clampf(target.y, -JAW_LIMIT_UP, JAW_LIMIT_DOWN)
 			"upper_left":
-				_upper_left_offset = Vector2(minf(_upper_left_offset.x, clampf(target.x, -LIP_X_LIMIT, 0.0)), clampf(target.y, -LIP_Y_LIMIT, LIP_Y_LIMIT))
+				_upper_left_offset.x = clampf(target.x, -LIP_X_LIMIT, 0.0)
+				_upper_left_offset.y = clampf(target.y, -LIP_Y_LIMIT, LIP_Y_LIMIT)
 			"upper_right":
-				_upper_right_offset = Vector2(maxf(_upper_right_offset.x, clampf(target.x, 0.0, LIP_X_LIMIT)), clampf(target.y, -LIP_Y_LIMIT, LIP_Y_LIMIT))
+				_upper_right_offset.x = clampf(target.x, 0.0, LIP_X_LIMIT)
+				_upper_right_offset.y = clampf(target.y, -LIP_Y_LIMIT, LIP_Y_LIMIT)
 		_apply_offsets()
 		get_viewport().set_input_as_handled()
 
