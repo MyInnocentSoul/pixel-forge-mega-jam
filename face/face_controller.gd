@@ -13,10 +13,10 @@ const UPPER_LIP_PINNED_HALF_WIDTH := 9.0
 const JAW_LIP_CORNER_BLEND_WIDTH := 8.0
 const LOWER_LIP_PIVOT := Vector2(101.0, 239.0)
 const LOWER_LIP_GRID_TOP := 230.0
-const LOWER_LIP_GRID_BOTTOM := 248.0
+const LOWER_LIP_GRID_BOTTOM := 300.0
 const LIP_GRAB_RADIUS := 20.0
-const LIP_GRID_LEFT := 69.0
-const LIP_GRID_RIGHT := 133.0
+const LIP_GRID_LEFT := 50.0
+const LIP_GRID_RIGHT := 160.0
 const LIP_GRID_TOP := 212.0
 const LIP_GRID_BOTTOM := 236.0
 const LIP_GRID_STEP := 2.0
@@ -41,12 +41,13 @@ var _idle_face_accumulator := 0.0
 
 @onready var brow_rig: Node2D = $BrowRig
 @onready var jaw: Sprite2D = $Jaw
+@onready var chin: Sprite2D = $Chin
 @onready var upper_lip_mesh: MeshInstance2D = $UpperLipMesh
 @onready var lower_lip_mesh: MeshInstance2D = $LowerLipMesh
 @onready var red_eyes: Node2D = $RedEyes
 
-const UPPER_LIP_TEXTURE: Texture2D = preload("res://face/aseprite_layers/aseprite_lips_up.png")
-const LOWER_LIP_TEXTURE: Texture2D = preload("res://face/aseprite_layers/aseprite_lips_down.png")
+const UPPER_LIP_TEXTURE: Texture2D = preload("uid://4t1wneje1qhx")
+const LOWER_LIP_TEXTURE: Texture2D = preload("uid://jc0oge0icywj")
 const LIP_SHADER_CODE := "shader_type canvas_item;\nuniform sampler2D lip_texture : source_color;\nvoid fragment() {\n\tCOLOR = texture(lip_texture, UV);\n}\n"
 
 var _brow_offset := Vector2.ZERO
@@ -101,10 +102,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			"jaw":
 				_jaw_offset.y = clampf(target.y, -JAW_LIMIT_UP, JAW_LIMIT_DOWN)
 			"upper_left":
-				_upper_left_offset.x = clampf(target.x, -LIP_X_LIMIT, 0.0)
+				#_upper_left_offset.x = clampf(target.x, -LIP_X_LIMIT, 0.0)
 				_upper_left_offset.y = clampf(target.y, -LIP_Y_LIMIT, LIP_Y_LIMIT)
 			"upper_right":
-				_upper_right_offset.x = clampf(target.x, 0.0, LIP_X_LIMIT)
+				#_upper_right_offset.x = clampf(target.x, 0.0, LIP_X_LIMIT)
 				_upper_right_offset.y = clampf(target.y, -LIP_Y_LIMIT, LIP_Y_LIMIT)
 		_apply_offsets()
 		get_viewport().set_input_as_handled()
@@ -165,6 +166,7 @@ func _apply_offsets() -> void:
 	brow_rig.scale = Vector2(1.0, forehead_scale)
 	brow_rig.position = Vector2(0, FOREHEAD_TOP * (1.0 - forehead_scale))
 	jaw.position = Vector2(_jaw_offset.x, jaw_y)
+	chin.position = Vector2(_jaw_offset.x, jaw_y)
 	_update_lip_mesh(upper_lip_mesh, _upper_lip_data, UPPER_LIP_PIVOT, left, right, 0.0, true)
 	_update_lip_mesh(lower_lip_mesh, _lower_lip_data, LOWER_LIP_PIVOT, left, right, jaw_y)
 
@@ -191,10 +193,10 @@ func _build_lip_mesh(mesh_instance: MeshInstance2D, texture: Texture2D, grid_top
 
 	var shader := Shader.new()
 	shader.code = LIP_SHADER_CODE
-	var material := ShaderMaterial.new()
-	material.shader = shader
-	material.set_shader_parameter("lip_texture", texture)
-	mesh_instance.material = material
+	var _material := ShaderMaterial.new()
+	_material.shader = shader
+	_material.set_shader_parameter("lip_texture", texture)
+	mesh_instance.material = _material
 	return {
 		"columns": columns,
 		"rows": rows,
@@ -241,7 +243,7 @@ func _update_lip_mesh(mesh_instance: MeshInstance2D, data: Dictionary, pivot: Ve
 
 func get_current_expression() -> StringName:
 	var brow_up := _brow_offset.y <= -STATE_THRESHOLD
-	var brow_down := _brow_offset.y >= STATE_THRESHOLD
+	#var brow_down := _brow_offset.y >= STATE_THRESHOLD
 	var jaw_open := _jaw_offset.y >= STATE_THRESHOLD*3
 	var mouth_corners_y := (_upper_left_offset.y + _upper_right_offset.y) * 0.5
 	var mouth_corners_down := mouth_corners_y >= STATE_THRESHOLD
