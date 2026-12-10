@@ -90,6 +90,7 @@ unique_name_in_owner = true
 
 [node name="Camera3D" type="Camera3D" parent="Head/Eyes" unique_id=388605978]
 unique_name_in_owner = true
+fov = 70.0
 
 [node name="CameraRaycast" type="RayCast3D" parent="Head/Eyes/Camera3D" unique_id=1549338958]
 unique_name_in_owner = true

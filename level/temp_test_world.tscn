@@ -113,14 +113,6 @@ directional_shadow_pancake_size = 10.0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1507994771]
 environment = ExtResource("11_7xt0n")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1028566700]
-transform = Transform3D(0.9659258, -0.25000003, 0.06698732, 0, 0.25881907, 0.9659259, -0.25881907, -0.9330127, 0.25000003, -13.5, 7.5, -10.5)
-visible = false
-light_energy = 0.2
-spot_range = 6.5
-spot_attenuation = 0.0
-spot_angle = 70.1105
-
 [node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1820981873]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 25, 11, 9)
 light_color = Color(0.47000003, 0.98233336, 1, 1)
@@ -173,12 +165,15 @@ transform = Transform3D(-1.4488887, 0, -0.38822865, 0.100480966, 1.4488887, -0.3
 [node name="StallGen" parent="." unique_id=489036103 instance=ExtResource("3_qxqdx")]
 transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -14, 4.5, -11.5)
 
+[node name="StallGen2" parent="." unique_id=1033759839 instance=ExtResource("3_qxqdx")]
+transform = Transform3D(-5.2453668e-08, 0, 1.2, 0, 1.2, 0, -1.2, 0, -5.2453668e-08, 17.67019, -5.6044583, -18.328518)
+
 [node name="GenLowPoly" parent="." unique_id=814536572 node_paths=PackedStringArray("lanterns_controller") instance=ExtResource("15_t314b")]
 transform = Transform3D(1.0606601, 0, -1.0606601, 0, 1.5, 0, 1.0606601, 0, 1.0606601, -15, 4.5, -12)
 lanterns_controller = NodePath("../LanternsController")
 
 [node name="LogsStacked" parent="." unique_id=453453931 instance=ExtResource("14_g3eey")]
-transform = Transform3D(2.9802322e-08, 0, 1.4999999, 0, 1.5, 0, -1.4999999, 0, 2.9802322e-08, 18, -5.5, -20)
+transform = Transform3D(2.9802322e-08, 0, 1.4999999, 0, 1.5, 0, -1.4999999, 0, 2.9802322e-08, 18, -5.6000004, -20)
 
 [node name="LanternsController" type="Node3D" parent="." unique_id=63538396 node_paths=PackedStringArray("sound_play", "animation_play")]
 script = ExtResource("16_qxqdx")
