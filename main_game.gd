@@ -5,7 +5,6 @@ const START_VIEW_DIRECTIONS := 8
 
 @onready var level_loader: Node = $LevelLoader
 @onready var boot_screen: CanvasLayer = $BootScreen
-@onready var boot_status: Label = %BootStatus
 @onready var continue_button: Button = %ContinueButton
 @onready var dialogue_system = %DialogueSystem
 @onready var ambient_sound: AudioStreamPlayer = $AmbientSound
@@ -22,13 +21,11 @@ func _ready() -> void:
 	var level := level_scene.instantiate()
 
 	if OS.has_feature("web"):
-		boot_status.text = "Preparing audio..."
 		await _prepare_audio_samples(level)
 	ambient_sound.play()
 	level_loader.add_child(level)
 
 	if has_renderer:
-		boot_status.text = "Preparing graphics..."
 		await _warm_up_graphics(level)
 
 	continue_button.disabled = false
